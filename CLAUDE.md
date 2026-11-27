@@ -28,6 +28,8 @@ Toujours répondre en français.
 - `js/videos.js`, `js/resources.js`, `js/services.js` : pages correspondantes. `contact.html?demande=…` pré-remplit le message.
 - Images : `assets/images/portrait.jpg` (accueil, auteur), `assets/images/studio.jpg` (accueil « Qui suis-je », À propos) ; logos dans `assets/brand/`. `assets/images/monsieur-mazunda.png` n'est plus utilisé.
 - Pour ajouter du contenu : modifier les JSON de `content/` (articles, videos, resources, services, portfolio).
+- **Cache** : les pages chargent `css/style.css` et `js/*.js` avec `?v=N` (v=21 au 27/11/2026). À chaque modification d'un CSS ou d'un JS, augmenter ce numéro sur les 9 pages (`sed -i '' 's/?v=21"/?v=22"/g' *.html`), sinon les visiteurs gardent l'ancienne version.
+- Compteurs de téléchargements masqués (27/11/2026) : la logique `trackDownload` / localStorage reste dans `js/main.js`, sans affichage.
 
 ## Choix faits pendant la refonte (à valider avec Exaucé)
 - Page « Publications » et témoignages des maquettes non repris (contenus fictifs dans les maquettes).
