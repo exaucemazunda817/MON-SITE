@@ -373,6 +373,18 @@ p { margin: 0; }
 .rcard__stats b { display: block; font-size: var(--fs-ui); }
 .rcard__stats span { font-size: var(--fs-small); color: var(--muted); }
 .rcard .btn { width: 100%; margin-top: 8px; }
+/* Une seule ressource : carte en largeur plutôt qu'un tiers de grille (audit 04/12/2026) */
+@media (min-width: 1025px) {
+  .grid-3:has(> .rcard:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .rcard:only-child { flex-direction: row; }
+  .rcard:only-child .rcard__top { flex: 0 0 38%; height: auto; min-height: 300px; padding: 28px 32px; }
+  .rcard:only-child .rcard__glyph { font-size: 88px; }
+  .rcard:only-child .rcard__body { padding: 36px 44px; gap: 14px; }
+  .rcard:only-child .rcard__title { font-size: var(--fs-title-md); }
+  .rcard:only-child .rcard__desc { font-size: var(--fs-body); max-width: var(--measure); }
+  .rcard:only-child .rcard__stats { max-width: 420px; }
+  .rcard:only-child .btn { width: auto; align-self: flex-start; padding-left: 32px; padding-right: 32px; }
+}
 
 /* Héros « dôme » (pages internes) */
 .dome {
@@ -719,7 +731,9 @@ textarea.f-control { height: 160px; padding: 14px 16px; resize: vertical; line-h
   .sec-head { margin-bottom: 32px; }
   .hero { grid-template-columns: 1fr; gap: 56px; padding-top: 24px; padding-bottom: 72px; }
   .hero__text { gap: 20px; }
-  .hero__logo { width: 64px; height: 74px; }
+  .hero__logo { display: none; } /* le logo de l'en-tête suffit sur téléphone */
+  .ft__col { gap: 0; }
+  .ft__col a { display: inline-flex; align-items: center; min-height: 44px; }
   .display { font-size: 50px; line-height: 1; }
   .hero figure { margin: 0 18px 0 0; }
   .float-card { left: -8px; bottom: 24px; width: 230px; }

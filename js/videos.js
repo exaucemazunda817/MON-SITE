@@ -28,10 +28,10 @@ function renderVideoGallery(videos, container) {
         <p>${esc(v.description)}</p>
         <div class="meta">${v.duration ? `<span>${esc(v.duration)}</span>` : ''}<span>${formatDate(v.date)}</span><span>Sur YouTube</span></div>
         <div class="btn-row" style="margin-top:28px">
-          <a href="video.html?slug=${encodeURIComponent(v.slug)}" class="btn btn--safran">Regarder →</a>
+          <a href="${videoHref(v)}" class="btn btn--safran">Regarder →</a>
         </div>
       </div>
-      <a href="video.html?slug=${encodeURIComponent(v.slug)}" class="vcard" aria-label="Regarder ${esc(v.title)}" data-reveal="" data-i="1">
+      <a href="${videoHref(v)}" class="vcard" aria-label="Regarder ${esc(v.title)}" data-reveal="" data-i="1">
         <div class="vcover vcover--lin vcover--thumb">
           ${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" loading="eager">` : `<span class="vcover__t">${esc(v.title)}</span>`}
           <span class="play">${ICONS.play}</span>
@@ -96,7 +96,7 @@ function renderSingleVideo(videos, container) {
           <div class="vside__label">${next.length ? 'Vidéos suivantes' : 'Formations vidéo'}</div>
           <div class="vnext">
             ${next.length ? next.map((v, i) => `
-              <a href="video.html?slug=${encodeURIComponent(v.slug)}">
+              <a href="${videoHref(v)}">
                 ${videoCover(v, i, { tone: ['indigo', 'safran', 'lin'][i % 3], noPlay: true })}
                 <div><span class="kick">${esc(v.category)}</span><div class="t">${esc(v.title)}</div></div>
               </a>`).join('') : '<a href="videos.html"><div class="t">Voir toutes les formations →</div></a>'}
