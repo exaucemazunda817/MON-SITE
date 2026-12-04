@@ -6,7 +6,7 @@
   <title>Monsieur Mazunda — Partager, former, inspirer</title>
   <meta name="description" content="Site personnel de Monsieur Mazunda, enseignant, juriste et auteur. Articles, formations vidéo et ressources gratuites autour de la Bible, du droit et de l'entrepreneuriat.">
   <meta name="author" content="Monsieur Mazunda">
-  <meta name="theme-color" content="#F4EFE6">
+  <meta name="theme-color" content="#14163F">
   <meta property="og:title" content="Monsieur Mazunda — Partager, former, inspirer">
   <meta property="og:description" content="La Bible, le droit et l'entrepreneuriat, expliqués avec clarté depuis Kinshasa.">
   <meta property="og:type" content="website">
@@ -21,43 +21,59 @@
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,opsz,wght@0,8..30,400..700;1,8..30,400..600&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="preload" as="image" href="assets/images/hero-bureau-1448.jpg" imagesrcset="assets/images/hero-bureau-960.jpg 960w, assets/images/hero-bureau-1448.jpg 1448w" imagesizes="(max-width: 1024px) 100vw, 64vw">
+  <link rel="stylesheet" href="css/style.css?v=25">
+  <!-- Intro du monogramme : une fois par visite, et seulement si le mouvement est autorisé -->
+  <script>(function (d) { try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('mm-intro')) d.classList.add('intro-on'); } catch (e) {} })(document.documentElement);</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://monsieurmazunda.site/#personne","name":"Exaucé Mazunda","alternateName":"Monsieur Mazunda","url":"https://monsieurmazunda.site/","image":"https://monsieurmazunda.site/assets/images/portrait-bureau.jpg","jobTitle":"Enseignant, juriste et auteur","knowsAbout":["Bible","Droit congolais","Entrepreneuriat"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Université de Kinshasa"},"address":{"@type":"PostalAddress","addressLocality":"Kinshasa","addressCountry":"CD"},"sameAs":["https://www.youtube.com/channel/UCEH1oUw3yWVAtDM6vBPnXpA","https://www.tiktok.com/@monsieurmzd","https://www.facebook.com/share/15qBt1YB9n/","https://www.instagram.com/monsieurmazunda","https://x.com/exauce_maz817"]},{"@type":"WebSite","@id":"https://monsieurmazunda.site/#site","name":"Monsieur Mazunda","url":"https://monsieurmazunda.site/","inLanguage":"fr","publisher":{"@id":"https://monsieurmazunda.site/#personne"}}]}</script>
 </head>
-<body>
+<body class="page-home">
 
   <div id="site-header"></div>
 
   <main>
-    <!-- Héros -->
-    <section class="wrap hero">
-      <div class="hero__text">
-        <div class="hero__logo" data-logo="clair"><img src="assets/brand/monogramme-clair.svg" alt="Monsieur Mazunda"></div>
-        <span class="eyebrow eyebrow--line">Enseignant · Juriste · Auteur</span>
-        <h1 class="display">Partager,<br>former,<br><em>inspirer.</em></h1>
-        <p class="lead">Formateur et passionné par la transmission des connaissances, je crée des contenus autour de la Bible, du droit et de l'entrepreneuriat.</p>
-        <div class="btn-row">
-          <a href="articles.html" class="btn btn--primary">Lire mes articles →</a>
-          <a href="videos.html" class="btn btn--outline">Voir les formations</a>
+    <!-- Héros « La Lampe » : photo du bureau, lampe allumée -->
+    <section class="lampe">
+      <figure class="lampe__photo">
+        <img src="assets/images/hero-bureau-1448.jpg" srcset="assets/images/hero-bureau-960.jpg 960w, assets/images/hero-bureau-1448.jpg 1448w" sizes="(max-width: 1024px) 100vw, 64vw" alt="Exaucé Mazunda à son bureau, sous une lampe allumée, près de livres de droit, d'entrepreneuriat et de réflexion biblique" width="1448" height="1086" fetchpriority="high">
+      </figure>
+      <div class="wrap lampe__txt">
+        <span class="eyebrow eyebrow--line" data-hero="1">Enseignant, juriste, auteur</span>
+        <h1 class="display lampe__title">
+          <span class="ln"><span>Partager,</span></span>
+          <span class="ln"><span>former,</span></span>
+          <span class="ln"><span><em>inspirer.</em><svg class="brush" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 60 9, 130 7, 190 12 S 270 20, 296 13" pathLength="1"/></svg></span></span>
+        </h1>
+        <p class="lampe__lead" data-hero="2">Je rends la Bible, le droit et l'entrepreneuriat plus simples à comprendre, depuis Kinshasa : articles, formations vidéo et ressources gratuites.</p>
+        <div class="btn-row" data-hero="3">
+          <a href="articles.html" class="btn btn--primary">Lire mes articles</a>
+          <a href="videos.html" class="btn btn--light-outline">Voir les formations</a>
         </div>
       </div>
-      <figure class="arch-figure">
-        <div class="arch-figure__ring"></div>
-        <div class="arch-figure__img" data-reveal="arch">
-          <img src="assets/images/portrait-bureau.jpg" alt="Monsieur Mazunda à son bureau" width="868" height="1086" fetchpriority="high">
-        </div>
-        <a href="articles.html" class="float-card" id="heroLatest">
-          <span class="kick">Dernier article</span>
-          <span class="t">Découvrir mes articles</span>
-        </a>
-      </figure>
+      <a href="articles.html" class="lampe__card" id="heroLatest" data-hero="4">
+        <span><span class="kick">Articles</span><span class="t">Découvrir mes articles</span></span>
+      </a>
+      <span class="scroll-hint" aria-hidden="true"></span>
     </section>
 
+    <!-- Bandeau défilant -->
+    <div class="marquee" id="marquee">
+      <button class="marquee__pause" type="button" aria-label="Mettre en pause le bandeau défilant" aria-pressed="false">
+        <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+        <svg class="ico-lire" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+      </button>
+      <div class="marquee__track" aria-hidden="true">
+        <span>Bible</span><span>Droit</span><span>Entrepreneuriat</span><span>Partager</span><span>Former</span><span>Inspirer</span>
+        <span>Bible</span><span>Droit</span><span>Entrepreneuriat</span><span>Partager</span><span>Former</span><span>Inspirer</span>
+      </div>
+    </div>
+
     <!-- Trois portes -->
-    <section class="wrap sec sec--tight">
+    <section class="wrap sec">
       <div class="sec-head">
         <div>
-          <span class="eyebrow">Trois portes</span>
+          <span class="eyebrow">Trois domaines</span>
           <h2 class="h2">Par où voulez-vous entrer ?</h2>
           <svg class="squiggle" viewBox="0 0 220 20" aria-hidden="true"><path data-reveal="draw" d="M2 10 C 40 0, 70 20, 110 10 S 180 0, 210 10" pathLength="1"/></svg>
         </div>
@@ -109,8 +125,8 @@
     </section>
 
     <!-- Ressources -->
-    <section class="wrap sec">
-      <div class="res-split">
+    <section class="band-sable">
+      <div class="wrap sec res-split">
         <div class="res-split__intro">
           <span class="eyebrow">Ressources gratuites</span>
           <h2 class="h2">Les plus téléchargées</h2>
@@ -118,7 +134,7 @@
           <a href="resources.html" class="link-arrow">Toutes les ressources →</a>
         </div>
         <div class="res-list" id="popular-resources"><div class="loading"><div class="loading__spinner"></div></div></div>
-      </div>
+    </div>
     </section>
 
     <!-- Qui suis-je -->
@@ -136,7 +152,7 @@
           <div><b id="count-resources">–</b><span>ressources</span></div>
         </div>
         <div class="btn-row">
-          <a href="about.html" class="btn btn--safran">Mon parcours →</a>
+          <a href="about.html" class="btn btn--safran">Mon parcours</a>
           <a href="services.html" class="btn btn--light-outline">Me confier une formation</a>
         </div>
       </div>
@@ -161,9 +177,17 @@
 
   <div id="site-footer"></div>
 
-  <script src="js/main.js?v=24"></script>
+  <script src="js/main.js?v=25"></script>
   <script>
     initLayout('home');
+
+    // Bandeau défilant : bouton pause (WCAG 2.2.2)
+    const mq = document.getElementById('marquee');
+    mq.querySelector('.marquee__pause').addEventListener('click', e => {
+      const paused = mq.classList.toggle('is-paused');
+      e.currentTarget.setAttribute('aria-pressed', String(paused));
+      e.currentTarget.setAttribute('aria-label', paused ? 'Relancer le bandeau défilant' : 'Mettre en pause le bandeau défilant');
+    });
 
     (async () => {
       const [articles, videos, resources] = await Promise.all([
@@ -178,7 +202,7 @@
         document.getElementById('latest-articles').innerHTML = sorted.slice(1, 4).map(createArticleCard).join('');
         const hl = document.getElementById('heroLatest');
         hl.href = articleHref(latest);
-        hl.innerHTML = `<span class="kick"><span class="star star--safran">${ICONS.star}</span>Nouvel article</span><span class="t">${esc(latest.title)}</span>`;
+        hl.innerHTML = `${latest.image ? `<img src="${esc(latest.image)}" alt="" width="96" height="72">` : ''}<span><span class="kick"><span class="star">${ICONS.star}</span>Nouvel article</span><span class="t">${esc(latest.title)}</span></span>`;
       } else {
         document.getElementById('latest-articles-section').remove();
       }
@@ -200,9 +224,9 @@
       document.getElementById('popular-resources').innerHTML = res.slice(0, 3).map(createResourceRow).join('');
 
       // Compteurs
-      document.getElementById('count-articles').textContent = articles.length;
-      document.getElementById('count-videos').textContent = videos.length;
-      document.getElementById('count-resources').textContent = resources.length;
+      countUp(document.getElementById('count-articles'), articles.length);
+      countUp(document.getElementById('count-videos'), videos.length);
+      countUp(document.getElementById('count-resources'), resources.length);
 
       initReveal();
     })();

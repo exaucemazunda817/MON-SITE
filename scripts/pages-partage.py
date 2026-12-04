@@ -34,7 +34,7 @@ def court(texte, n=200):
     return texte if len(texte) <= n else texte[: n - 1].rsplit(' ', 1)[0] + '…'
 
 
-def remplacer_meta(page, titre, description, url, image=None, image_l=None, image_h=None):
+def remplacer_meta(page, titre, description, url, image=None, image_l=None, image_h=None, donnees=None):
     regles = [
         (r'<title>.*?</title>', f'<title>{html.escape(titre)} — Monsieur Mazunda</title>'),
         (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{attr(description)}">'),
@@ -54,7 +54,39 @@ def remplacer_meta(page, titre, description, url, image=None, image_l=None, imag
             raise SystemExit(f'Balise introuvable dans le modèle : {motif}')
     page = page.replace('<meta name="twitter:card" content="summary_large_image">',
                         f'<meta name="twitter:card" content="summary_large_image">\n  <link rel="canonical" href="{url}">', 1)
+    if donnees:
+        # Données structurées (schema.org) lues par Google, sans JavaScript
+        bloc = json.dumps(donnees, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        page = page.replace('</head>', f'  <script type="application/ld+json">{bloc}</script>\n</head>', 1)
     return page.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARQUE, 1)
+
+
+AUTEUR = {'@type': 'Person', '@id': SITE + '#personne', 'name': 'Exaucé Mazunda', 'url': SITE}
+
+
+def schema_article(a, url, image):
+    d = {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': a['title'],
+         'description': court(a.get('excerpt', '')), 'url': url, 'mainEntityOfPage': url, 'inLanguage': 'fr',
+         'author': AUTEUR, 'publisher': AUTEUR, 'articleSection': a.get('category', '')}
+    if image:
+        d['image'] = image
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', a.get('date', '')):
+        d['datePublished'] = d['dateModified'] = a['date']
+    return d
+
+
+def schema_video(v, url):
+    d = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': v['title'],
+         'description': court(v.get('description', '') or v['title']), 'url': url, 'inLanguage': 'fr',
+         'embedUrl': v.get('embedUrl', ''), 'author': AUTEUR}
+    if v.get('thumbnail'):
+        d['thumbnailUrl'] = v['thumbnail']
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', v.get('date', '')):
+        d['uploadDate'] = v['date']
+    m = re.fullmatch(r'(?:(\d+):)?(\d+):(\d{2})', v.get('duration', '') or '')
+    if m:
+        d['duration'] = f"PT{int(m.group(1) or 0)}H{int(m.group(2))}M{int(m.group(3))}S"
+    return d
 
 
 def main():
@@ -77,7 +109,8 @@ def main():
         couverture = f"assets/images/couvertures/{a['slug']}.jpg"
         image = SITE + couverture if os.path.exists(couverture) else None
         page = remplacer_meta(modele_a, a['title'], court(a['excerpt']), SITE + nom,
-                              image, 1200 if image else None, 630 if image else None)
+                              image, 1200 if image else None, 630 if image else None,
+                              schema_article(a, SITE + nom, image))
         open(nom, 'w', encoding='utf-8').write(page)
         pages.append((nom, a.get('date', ''), 'monthly', '0.7'))
 
@@ -85,7 +118,8 @@ def main():
         nom = f"video-{v['slug']}.html"
         image = v.get('thumbnail') or None
         page = remplacer_meta(modele_v, v['title'], court(v.get('description', '')), SITE + nom,
-                              image, 1280 if image else None, 720 if image else None)
+                              image, 1280 if image else None, 720 if image else None,
+                              schema_video(v, SITE + nom))
         open(nom, 'w', encoding='utf-8').write(page)
         pages.append((nom, v.get('date', ''), 'monthly', '0.6'))
 

@@ -1,5 +1,5 @@
 /* =====================================================
-   MAIN.JS — Monsieur Mazunda « Le Seuil »
+   MAIN.JS — Monsieur Mazunda « La Lampe »
    Utilitaires, en-tête, pied de page, cartes, animations
    ===================================================== */
 
@@ -108,27 +108,26 @@ const NAV = [
   { name: 'À propos', href: 'about.html', id: 'about' }
 ];
 
-function renderHeader(activePage, theme) {
-  const dark = theme === 'dark' || theme === 'indigo';
+function renderHeader(activePage) {
+  // « La Lampe » : en-tête en pilule sombre sur toutes les pages (logo clair, bouton or)
   const links = NAV.map(p =>
     `<a href="${p.href}" class="${p.id === activePage ? 'is-active' : ''}"${p.id === activePage ? ' aria-current="page"' : ''}>${p.name}</a>`
   ).join('');
-  const ctaClass = dark ? 'btn--safran' : (activePage === 'contact' ? 'btn--nuit' : 'btn--primary');
   return `
-    <header class="hd ${theme === 'dark' ? 'hd--dark' : ''} ${theme === 'indigo' ? 'hd--dark hd--indigo' : ''}" id="header">
-      <div class="wrap hd__inner">
+    <header class="hd" id="header">
+      <div class="hd__inner">
         <a href="index.html" class="hd__logo" aria-label="Monsieur Mazunda, accueil">
-          <img class="full" src="assets/brand/logo-horizontal-${dark ? 'fonce' : 'clair'}.svg" alt="Monsieur Mazunda" width="236" height="79">
-          <img class="mono" src="assets/brand/monogramme-${dark ? 'fonce' : 'clair'}.svg" alt="Monsieur Mazunda" width="38" height="44">
+          <img class="full" src="assets/brand/logo-horizontal-fonce.svg" alt="Monsieur Mazunda" width="236" height="79">
+          <img class="mono" src="assets/brand/monogramme-fonce.svg" alt="Monsieur Mazunda" width="38" height="44">
         </a>
         <nav class="hd__nav" aria-label="Navigation principale">${links}</nav>
-        <a href="contact.html" class="btn hd__cta ${ctaClass}">Me contacter</a>
+        <a href="contact.html" class="btn hd__cta btn--primary"${activePage === 'contact' ? ' aria-current="page"' : ''}>Me contacter</a>
         <button class="hd__burger" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
       </div>
     </header>
     <div class="drawer" id="drawer" aria-hidden="true">
       <div class="drawer__top">
-        <img src="assets/brand/monogramme-clair.svg" alt="Monsieur Mazunda">
+        <img src="assets/brand/monogramme-fonce.svg" alt="Monsieur Mazunda">
         <button class="drawer__close" id="navClose" aria-label="Fermer le menu">×</button>
       </div>
       <nav aria-label="Menu mobile">
@@ -138,7 +137,7 @@ function renderHeader(activePage, theme) {
       </nav>
       <div class="drawer__actions">
         <a href="contact.html" class="btn btn--primary">Me contacter</a>
-        <a href="${SITE.whatsapp}" target="_blank" rel="noopener" class="btn btn--outline">Écrire sur WhatsApp</a>
+        <a href="${SITE.whatsapp}" target="_blank" rel="noopener" class="btn btn--light-outline">Écrire sur WhatsApp</a>
       </div>
     </div>
     <a href="${SITE.whatsapp}" target="_blank" rel="noopener" class="wa-fab" aria-label="Écrire sur WhatsApp">${ICONS.whatsapp}</a>
@@ -172,9 +171,9 @@ function renderFooter() {
 }
 
 // --- Initialisation de la mise en page ---
-function initLayout(activePage, theme) {
+function initLayout(activePage) {
   const headerEl = document.getElementById('site-header');
-  if (headerEl) headerEl.innerHTML = renderHeader(activePage, theme);
+  if (headerEl) headerEl.innerHTML = renderHeader(activePage);
   const footerEl = document.getElementById('site-footer');
   if (footerEl) footerEl.innerHTML = renderFooter();
 
@@ -202,7 +201,45 @@ function initLayout(activePage, theme) {
   }
 
   initNewsletterForm();
+  initIntro();
   document.querySelectorAll('[data-logo]').forEach(el => mountLogo(el, el.getAttribute('data-logo')));
+}
+
+// --- Intro du monogramme (accueil, une fois par visite) ---
+// La classe intro-on est posée dans le <head> d'index.html, seulement si le mouvement est autorisé
+// et si l'intro n'a pas encore été vue pendant cette visite. Le héros attend la fin (--intro-d).
+function initIntro() {
+  const html = document.documentElement;
+  if (!html.classList.contains('intro-on')) return;
+  try { sessionStorage.setItem('mm-intro', '1'); } catch (e) { /* stockage indisponible */ }
+  const el = document.createElement('div');
+  el.className = 'intro';
+  el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<div class="intro__logo"></div>';
+  document.body.appendChild(el);
+  mountLogo(el.firstChild, 'fonce');
+  const done = () => { el.classList.add('is-done'); setTimeout(() => el.remove(), 700); };
+  const t = setTimeout(done, 1250);
+  el.addEventListener('click', () => { clearTimeout(t); done(); });
+}
+
+// --- Compteurs animés (0 → n quand ils deviennent visibles) ---
+function countUp(el, n) {
+  if (!el) return;
+  if (!('IntersectionObserver' in window) || motionLevel() !== 'complet' || n < 2) { el.textContent = n; return; }
+  el.textContent = '0';
+  const io = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now(), dur = 1400;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, { threshold: .6 });
+  io.observe(el);
 }
 
 // --- Lettre d'information (Formspree) ---
@@ -259,7 +296,7 @@ function initReveal(root) {
     el.style.transition = 'none';
     if (t === 'draw') { el.style.strokeDasharray = '1'; el.style.strokeDashoffset = full ? '1' : '0'; }
     else if (t === 'arch' && full) {
-      el.style.clipPath = 'inset(100% 0 0 0 round 999px 999px 0 0)';
+      el.style.clipPath = 'inset(100% 0 0 0 round 28px)';
       const im = el.querySelector('img'); if (im) { im.style.transition = 'none'; im.style.transform = 'scale(1.08)'; }
     } else { el.style.opacity = '0'; if (full) el.style.transform = 'translateY(16px)'; }
   });
@@ -267,7 +304,7 @@ function initReveal(root) {
     const t = el.getAttribute('data-reveal'), d = el.__d || 0;
     if (t === 'draw') { el.style.transition = `stroke-dashoffset 1200ms ${EAU} ${d}ms`; el.style.strokeDashoffset = '0'; }
     else if (t === 'arch' && full) {
-      el.style.transition = `clip-path 900ms ${AP} ${d}ms`; el.style.clipPath = 'inset(0 0 0 0 round 999px 999px 12px 12px)';
+      el.style.transition = `clip-path 900ms ${AP} ${d}ms`; el.style.clipPath = 'inset(0 0 0 0 round 28px)';
       const im = el.querySelector('img'); if (im) { im.style.transition = `transform 1200ms ${AP} ${d}ms`; im.style.transform = 'scale(1)'; }
     } else {
       const dur = full ? 600 : red ? 150 : 300;
@@ -353,7 +390,7 @@ function createArticleCard(article, i = 0) {
   const d = domainOf(article.category);
   return `
     <a href="${articleHref(article)}" class="acard" data-reveal="" data-i="${i % 3}">
-      ${archArt(d, glyphOf(article.title))}
+      ${article.image ? `<div class="acard__img"><img src="${esc(article.image)}" alt="" loading="lazy" width="1200" height="630"></div>` : archArt(d, glyphOf(article.title))}
       <div class="acard__body">
         <span class="kick">${esc(article.category)}<small> · ${article.readTime} min</small></span>
         <h3 class="acard__title">${esc(article.title)}</h3>
@@ -367,10 +404,12 @@ function createFeaturedArticle(article) {
   const d = domainOf(article.category);
   return `
     <a href="${articleHref(article)}" class="feature" data-reveal="">
-      <div class="arch-art arch-art--${d} feature__art">
+      ${article.image
+        ? `<div class="feature__img"><img src="${esc(article.image)}" alt="" loading="lazy" width="1200" height="630"><span class="badge-new"><span class="star">${ICONS.star}</span>Nouveau</span></div>`
+        : `<div class="arch-art arch-art--${d} feature__art">
         <div class="arch-art__a"><div class="arch-art__b"><div class="arch-art__c"><span>${esc(glyphOf(article.title))}</span></div></div></div>
         <span class="badge-new"><span class="star">${ICONS.star}</span>Nouveau</span>
-      </div>
+      </div>`}
       <div class="feature__body">
         <span class="tag">${esc(DOMAIN_LABEL[d])} · ${esc(article.category)}</span>
         <h3 class="feature__title">${esc(article.title)}</h3>
@@ -385,9 +424,9 @@ const COVER_TONES = ['lin', 'nuit', 'safran'];
 function videoCover(video, i, opts = {}) {
   const tone = opts.tone || COVER_TONES[i % COVER_TONES.length];
   return `
-    <div class="vcover vcover--${tone} ${opts.arch ? 'vcover--arch' : ''}">
-      ${opts.arch ? '<span class="vcover__arch"></span>' : ''}
-      <span class="vcover__t">${esc(video.title)}</span>
+    <div class="vcover vcover--${tone} ${video.thumbnail ? 'vcover--thumb' : (opts.arch ? 'vcover--arch' : '')}">
+      ${video.thumbnail ? `<img src="${esc(video.thumbnail)}" alt="" loading="lazy">` : (opts.arch ? '<span class="vcover__arch"></span>' : '')}
+      ${video.thumbnail ? '' : `<span class="vcover__t">${esc(video.title)}</span>`}
       ${opts.noPlay ? '' : `<span class="play">${ICONS.play}</span>`}
       ${video.duration ? `<span class="dur">${esc(video.duration)}</span>` : ''}
     </div>`;

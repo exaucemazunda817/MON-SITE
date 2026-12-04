@@ -28,7 +28,7 @@ function renderVideoGallery(videos, container) {
         <p>${esc(v.description)}</p>
         <div class="meta">${v.duration ? `<span>${esc(v.duration)}</span>` : ''}<span>${formatDate(v.date)}</span><span>Sur YouTube</span></div>
         <div class="btn-row btn-row--mt">
-          <a href="${videoHref(v)}" class="btn btn--safran">Regarder →</a>
+          <a href="${videoHref(v)}" class="btn btn--safran">Regarder la vidéo</a>
         </div>
       </div>
       <a href="${videoHref(v)}" class="vcard" aria-label="Regarder ${esc(v.title)}" data-reveal="" data-i="1">
