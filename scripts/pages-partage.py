@@ -73,7 +73,11 @@ def main():
 
     for a in articles:
         nom = f"article-{a['slug']}.html"
-        page = remplacer_meta(modele_a, a['title'], court(a['excerpt']), SITE + nom)
+        # Couverture créée par scripts/couvertures.py (sinon : image générique partage.jpg)
+        couverture = f"assets/images/couvertures/{a['slug']}.jpg"
+        image = SITE + couverture if os.path.exists(couverture) else None
+        page = remplacer_meta(modele_a, a['title'], court(a['excerpt']), SITE + nom,
+                              image, 1200 if image else None, 630 if image else None)
         open(nom, 'w', encoding='utf-8').write(page)
         pages.append((nom, a.get('date', ''), 'monthly', '0.7'))
 
