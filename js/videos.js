@@ -33,7 +33,7 @@ function renderVideoGallery(videos, container) {
       </div>
       <a href="${videoHref(v)}" class="vcard" aria-label="Regarder ${esc(v.title)}" data-reveal="" data-i="1">
         <div class="vcover vcover--lin vcover--thumb">
-          ${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" loading="eager">` : `<span class="vcover__t">${esc(v.title)}</span>`}
+          ${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" loading="eager" width="1280" height="720">` : `<span class="vcover__t">${esc(v.title)}</span>`}
           <span class="play">${ICONS.play}</span>
           ${v.duration ? `<span class="dur">${esc(v.duration)}</span>` : ''}
         </div>

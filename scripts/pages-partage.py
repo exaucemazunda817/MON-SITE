@@ -14,11 +14,15 @@ content/videos.json :
 Si on oublie, le site marche quand même (vercel.json renvoie vers article.html),
 mais l'aperçu WhatsApp du nouveau contenu sera générique.
 """
+import functools
 import glob
 import html
+import http.server
 import json
 import os
 import re
+import subprocess
+import threading
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://monsieurmazunda.site/'
@@ -59,6 +63,41 @@ def remplacer_meta(page, titre, description, url, image=None, image_l=None, imag
         bloc = json.dumps(donnees, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
         page = page.replace('</head>', f'  <script type="application/ld+json">{bloc}</script>\n</head>', 1)
     return page.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n' + MARQUE, 1)
+
+
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+CONTENEUR = '<div id="article-single">\n      <div class="loading loading--page"><div class="loading__spinner"></div></div>\n    </div>'
+
+
+def prerendre(noms):
+    """Texte complet des articles écrit dans le HTML (SEO) : Google et les aperçus le lisent sans JavaScript.
+    Chrome invisible ouvre chaque page sur un petit serveur local et on recopie le contenu affiché.
+    Le JavaScript de la page le réaffiche ensuite à l'identique."""
+    if not os.path.exists(CHROME):
+        print('Chrome introuvable : articles non pré-rendus (le site marche quand même).')
+        return {}
+    class Silencieux(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    gestion = functools.partial(Silencieux, directory=RACINE)
+    serveur = http.server.ThreadingHTTPServer(('127.0.0.1', 0), gestion)
+    threading.Thread(target=serveur.serve_forever, daemon=True).start()
+    rendus = {}
+    try:
+        for nom in noms:
+            dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--virtual-time-budget=10000', '--dump-dom',
+                                  f'http://127.0.0.1:{serveur.server_port}/{nom}'],
+                                 capture_output=True, text=True, timeout=90).stdout
+            m = re.search(r'<div id="article-single">(.*?)</div>\s*</main>', dom, re.S)
+            if not m or 'prose' not in m.group(1):
+                print('pré-rendu impossible :', nom)
+                continue
+            contenu = re.sub(r'\s(?:style|data-rv)="[^"]*"', '', m.group(1))   # états d'animation du navigateur
+            contenu = re.sub(r'\sclass="([^"]*)\bis-active\b', r' class="\1', contenu)
+            rendus[nom] = contenu
+    finally:
+        serveur.shutdown()
+    return rendus
 
 
 AUTEUR = {'@type': 'Person', '@id': SITE + '#personne', 'name': 'Exaucé Mazunda', 'url': SITE}
@@ -138,6 +177,15 @@ def main():
         lignes += [f'    <changefreq>{freq}</changefreq>', f'    <priority>{prio}</priority>', '  </url>']
     lignes.append('</urlset>')
     open('sitemap.xml', 'w', encoding='utf-8').write('\n'.join(lignes) + '\n')
+
+    # Texte des articles écrit dans le HTML (pages déjà créées ci-dessus)
+    noms = [f"article-{a['slug']}.html" for a in articles]
+    for nom, contenu in prerendre(noms).items():
+        page = open(nom, encoding='utf-8').read()
+        if CONTENEUR in page:
+            page = page.replace(CONTENEUR, f'<div id="article-single">{contenu}</div>', 1)
+            open(nom, 'w', encoding='utf-8').write(page)
+            print('texte écrit dans', nom)
 
     print(f'{len(articles)} pages article, {len(videos)} pages vidéo, sitemap.xml refait.')
 

@@ -114,6 +114,7 @@ function renderHeader(activePage) {
     `<a href="${p.href}" class="${p.id === activePage ? 'is-active' : ''}"${p.id === activePage ? ' aria-current="page"' : ''}>${p.name}</a>`
   ).join('');
   return `
+    <a class="skip" href="#contenu">Aller au contenu</a>
     <header class="hd" id="header">
       <div class="hd__inner">
         <a href="index.html" class="hd__logo" aria-label="Monsieur Mazunda, accueil">
@@ -127,7 +128,7 @@ function renderHeader(activePage) {
     </header>
     <div class="drawer" id="drawer" aria-hidden="true">
       <div class="drawer__top">
-        <img src="assets/brand/monogramme-fonce.svg" alt="Monsieur Mazunda">
+        <img src="assets/brand/monogramme-fonce.svg" alt="Monsieur Mazunda" width="38" height="44">
         <button class="drawer__close" id="navClose" aria-label="Fermer le menu">×</button>
       </div>
       <nav aria-label="Menu mobile">
@@ -182,10 +183,17 @@ function initLayout(activePage) {
   const close = document.getElementById('navClose');
   const drawer = document.getElementById('drawer');
 
+  // Lien d'évitement (WCAG 2.4.1) : la balise <main> devient la cible « #contenu »
+  const main = document.querySelector('main');
+  if (main && !main.id) main.id = 'contenu';
+  if (main) main.setAttribute('tabindex', '-1');
+
   const setMenu = (open) => {
     if (!drawer) return;
     drawer.classList.toggle('is-open', open);
     drawer.setAttribute('aria-hidden', String(!open));
+    // Menu ouvert : le reste de la page devient inerte, le clavier reste dans le menu (WCAG 2.4.3)
+    [main, footerEl, header, document.querySelector('.wa-fab')].forEach(el => { if (el) el.inert = open; });
     toggle && toggle.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
     if (open && close) close.focus();
@@ -221,6 +229,7 @@ function initIntro() {
   const done = () => { el.classList.add('is-done'); setTimeout(() => el.remove(), 700); };
   const t = setTimeout(done, 1250);
   el.addEventListener('click', () => { clearTimeout(t); done(); });
+  document.addEventListener('keydown', () => { clearTimeout(t); done(); }, { once: true });
 }
 
 // --- Compteurs animés (0 → n quand ils deviennent visibles) ---
@@ -425,7 +434,7 @@ function videoCover(video, i, opts = {}) {
   const tone = opts.tone || COVER_TONES[i % COVER_TONES.length];
   return `
     <div class="vcover vcover--${tone} ${video.thumbnail ? 'vcover--thumb' : (opts.arch ? 'vcover--arch' : '')}">
-      ${video.thumbnail ? `<img src="${esc(video.thumbnail)}" alt="" loading="lazy">` : (opts.arch ? '<span class="vcover__arch"></span>' : '')}
+      ${video.thumbnail ? `<img src="${esc(video.thumbnail)}" alt="" loading="lazy" width="1280" height="720">` : (opts.arch ? '<span class="vcover__arch"></span>' : '')}
       ${video.thumbnail ? '' : `<span class="vcover__t">${esc(video.title)}</span>`}
       ${opts.noPlay ? '' : `<span class="play">${ICONS.play}</span>`}
       ${video.duration ? `<span class="dur">${esc(video.duration)}</span>` : ''}
