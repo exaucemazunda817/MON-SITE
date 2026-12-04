@@ -93,7 +93,7 @@ async function renderSingleArticle(articles, container) {
         <p class="lead">${esc(article.excerpt)}</p>
         <div class="byline">
           <div class="byline__who">
-            <img src="assets/images/portrait.jpg" alt="" width="52" height="52">
+            <img src="assets/images/portrait-bureau.jpg" alt="" width="52" height="52">
             <div><b>Monsieur Mazunda</b><span>${formatDate(article.date)} · ${article.readTime} min de lecture</span></div>
           </div>
           <a class="btn btn--nuit btn--sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(article.title + ' ' + url)}">Partager sur WhatsApp</a>

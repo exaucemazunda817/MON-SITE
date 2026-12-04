@@ -49,8 +49,14 @@ function formatDate(dateStr, short) {
 }
 
 function getUrlParam(param) {
-  return new URLSearchParams(window.location.search).get(param);
+  const v = new URLSearchParams(window.location.search).get(param);
+  if (v || param !== 'slug') return v;
+  // Pages fixes de partage : /article-<slug>.html et /video-<slug>.html (scripts/pages-partage.py)
+  const m = window.location.pathname.match(/\/(?:article|video)-([^/]+?)\.html$/);
+  return m ? decodeURIComponent(m[1]) : null;
 }
+function articleHref(a) { return `article-${encodeURIComponent(a.slug)}.html`; }
+function videoHref(v) { return `video-${encodeURIComponent(v.slug)}.html`; }
 
 async function fetchJSON(path) {
   try {
@@ -342,7 +348,7 @@ function mountLogo(container, theme) {
 function createArticleCard(article, i = 0) {
   const d = domainOf(article.category);
   return `
-    <a href="article.html?slug=${encodeURIComponent(article.slug)}" class="acard" data-reveal="" data-i="${i % 3}">
+    <a href="${articleHref(article)}" class="acard" data-reveal="" data-i="${i % 3}">
       ${archArt(d, glyphOf(article.title))}
       <div class="acard__body">
         <span class="kick">${esc(article.category)}<small> · ${article.readTime} min</small></span>
@@ -356,7 +362,7 @@ function createArticleCard(article, i = 0) {
 function createFeaturedArticle(article) {
   const d = domainOf(article.category);
   return `
-    <a href="article.html?slug=${encodeURIComponent(article.slug)}" class="feature" data-reveal="">
+    <a href="${articleHref(article)}" class="feature" data-reveal="">
       <div class="arch-art arch-art--${d} feature__art">
         <div class="arch-art__a"><div class="arch-art__b"><div class="arch-art__c"><span>${esc(glyphOf(article.title))}</span></div></div></div>
         <span class="badge-new"><span class="star">${ICONS.star}</span>Nouveau</span>
@@ -385,7 +391,7 @@ function videoCover(video, i, opts = {}) {
 
 function createVideoCard(video, i = 0, opts = {}) {
   return `
-    <a href="video.html?slug=${encodeURIComponent(video.slug)}" class="vcard" data-reveal="" data-i="${i % 3}">
+    <a href="${videoHref(video)}" class="vcard" data-reveal="" data-i="${i % 3}">
       ${videoCover(video, i, opts)}
       <span class="vcard__kick">${esc(video.category)}<small> · ${formatDate(video.date, true)}</small></span>
       <h3 class="vcard__title">${esc(video.title)}</h3>
