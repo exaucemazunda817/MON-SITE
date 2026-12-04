@@ -66,10 +66,14 @@ def remplacer_meta(page, titre, description, url, image=None, image_l=None, imag
 
 
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-CONTENEUR = '<div id="article-single">\n      <div class="loading loading--page"><div class="loading__spinner"></div></div>\n    </div>'
 
 
-def prerendre(noms):
+def conteneur(ident):
+    """Bloc « chargement » laissé vide dans le modèle (article.html / video.html), rempli ensuite par le JavaScript."""
+    return f'<div id="{ident}">\n      <div class="loading loading--page"><div class="loading__spinner"></div></div>\n    </div>'
+
+
+def prerendre(noms, ident='article-single', marqueur='prose'):
     """Texte complet des articles écrit dans le HTML (SEO) : Google et les aperçus le lisent sans JavaScript.
     Chrome invisible ouvre chaque page sur un petit serveur local et on recopie le contenu affiché.
     Le JavaScript de la page le réaffiche ensuite à l'identique."""
@@ -88,11 +92,13 @@ def prerendre(noms):
             dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--virtual-time-budget=10000', '--dump-dom',
                                   f'http://127.0.0.1:{serveur.server_port}/{nom}'],
                                  capture_output=True, text=True, timeout=90).stdout
-            m = re.search(r'<div id="article-single">(.*?)</div>\s*</main>', dom, re.S)
-            if not m or 'prose' not in m.group(1):
+            m = re.search(rf'<div id="{ident}">(.*?)</div>\s*</main>', dom, re.S)
+            if not m or marqueur not in m.group(1):
                 print('pré-rendu impossible :', nom)
                 continue
             contenu = re.sub(r'\s(?:style|data-rv)="[^"]*"', '', m.group(1))   # états d'animation du navigateur
+            # Le lecteur YouTube n'est ajouté que par le JavaScript : sinon il se chargerait deux fois
+            contenu = re.sub(r'<iframe\b.*?</iframe>', '', contenu, flags=re.S)
             contenu = re.sub(r'\sclass="([^"]*)\bis-active\b', r' class="\1', contenu)
             rendus[nom] = contenu
     finally:
@@ -101,6 +107,18 @@ def prerendre(noms):
 
 
 AUTEUR = {'@type': 'Person', '@id': SITE + '#personne', 'name': 'Exaucé Mazunda', 'url': SITE}
+
+
+def fil_ariane(rubrique, rubrique_url, titre, url):
+    """Fil d'Ariane (BreadcrumbList) : le même que celui affiché en haut de la page."""
+    etapes = [('Accueil', SITE), (rubrique, SITE + rubrique_url), (titre, url)]
+    return {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'name': n, 'item': u} for i, (n, u) in enumerate(etapes, 1)]}
+
+
+def graphe(*noeuds):
+    """Plusieurs types schema.org dans un seul bloc JSON-LD."""
+    return {'@context': 'https://schema.org', '@graph': [{k: v for k, v in n.items() if k != '@context'} for n in noeuds]}
 
 
 def schema_article(a, url, image):
@@ -147,18 +165,20 @@ def main():
         # Couverture créée par scripts/couvertures.py (sinon : image générique partage.jpg)
         couverture = f"assets/images/couvertures/{a['slug']}.jpg"
         image = SITE + couverture if os.path.exists(couverture) else None
-        page = remplacer_meta(modele_a, a['title'], court(a['excerpt']), SITE + nom,
+        page = remplacer_meta(modele_a, a['title'], court(a['excerpt'], 158), SITE + nom,
                               image, 1200 if image else None, 630 if image else None,
-                              schema_article(a, SITE + nom, image))
+                              graphe(schema_article(a, SITE + nom, image),
+                                     fil_ariane('Articles', 'articles.html', a['title'], SITE + nom)))
         open(nom, 'w', encoding='utf-8').write(page)
         pages.append((nom, a.get('date', ''), 'monthly', '0.7'))
 
     for v in videos:
         nom = f"video-{v['slug']}.html"
         image = v.get('thumbnail') or None
-        page = remplacer_meta(modele_v, v['title'], court(v.get('description', '')), SITE + nom,
+        page = remplacer_meta(modele_v, v['title'], court(v.get('description', ''), 158), SITE + nom,
                               image, 1280 if image else None, 720 if image else None,
-                              schema_video(v, SITE + nom))
+                              graphe(schema_video(v, SITE + nom),
+                                     fil_ariane('Formations vidéo', 'videos.html', v['title'], SITE + nom)))
         open(nom, 'w', encoding='utf-8').write(page)
         pages.append((nom, v.get('date', ''), 'monthly', '0.6'))
 
@@ -178,14 +198,17 @@ def main():
     lignes.append('</urlset>')
     open('sitemap.xml', 'w', encoding='utf-8').write('\n'.join(lignes) + '\n')
 
-    # Texte des articles écrit dans le HTML (pages déjà créées ci-dessus)
-    noms = [f"article-{a['slug']}.html" for a in articles]
-    for nom, contenu in prerendre(noms).items():
-        page = open(nom, encoding='utf-8').read()
-        if CONTENEUR in page:
-            page = page.replace(CONTENEUR, f'<div id="article-single">{contenu}</div>', 1)
-            open(nom, 'w', encoding='utf-8').write(page)
-            print('texte écrit dans', nom)
+    # Texte des articles et des vidéos écrit dans le HTML (pages déjà créées ci-dessus) :
+    # Google et les aperçus le lisent sans exécuter le JavaScript
+    lots = [([f"article-{a['slug']}.html" for a in articles], 'article-single', 'prose'),
+            ([f"video-{v['slug']}.html" for v in videos], 'video-single', '<h1')]
+    for noms, ident, marqueur in lots:
+        for nom, contenu in prerendre(noms, ident, marqueur).items():
+            page = open(nom, encoding='utf-8').read()
+            if conteneur(ident) in page:
+                page = page.replace(conteneur(ident), f'<div id="{ident}">{contenu}</div>', 1)
+                open(nom, 'w', encoding='utf-8').write(page)
+                print('texte écrit dans', nom)
 
     print(f'{len(articles)} pages article, {len(videos)} pages vidéo, sitemap.xml refait.')
 

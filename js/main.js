@@ -195,15 +195,23 @@ function initLayout(activePage) {
     // Menu ouvert : le reste de la page devient inerte, le clavier reste dans le menu (WCAG 2.4.3)
     [main, footerEl, header, document.querySelector('.wa-fab')].forEach(el => { if (el) el.inert = open; });
     toggle && toggle.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.body.classList.toggle('menu-open', open);
     if (open && close) close.focus();
   };
+  // Fermeture : le clavier revient sur le bouton du menu, jamais sur un bouton devenu invisible
+  const closeMenu = () => { setMenu(false); toggle && toggle.focus(); };
   toggle && toggle.addEventListener('click', () => setMenu(!drawer.classList.contains('is-open')));
-  close && close.addEventListener('click', () => { setMenu(false); toggle && toggle.focus(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  close && close.addEventListener('click', closeMenu);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-open')) closeMenu();
+  });
 
   if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+      // Accueil : le bouton WhatsApp n'apparaît qu'après le héros, pour ne pas cacher ses boutons (WCAG 2.4.11)
+      document.body.classList.toggle('past-hero', window.scrollY > window.innerHeight * 0.6);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -235,6 +243,12 @@ function initIntro() {
 // --- Compteurs animés (0 → n quand ils deviennent visibles) ---
 function countUp(el, n) {
   if (!el) return;
+  // Accord du mot qui suit le chiffre : « 1 article », « 2 articles »
+  const mot = el.nextElementSibling;
+  if (mot) {
+    mot.dataset.pluriel = mot.dataset.pluriel || mot.textContent;
+    mot.textContent = n > 1 ? mot.dataset.pluriel : mot.dataset.pluriel.replace(/s$/, '');
+  }
   if (!('IntersectionObserver' in window) || motionLevel() !== 'complet' || n < 2) { el.textContent = n; return; }
   el.textContent = '0';
   const io = new IntersectionObserver(entries => {

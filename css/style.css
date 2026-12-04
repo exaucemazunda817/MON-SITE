@@ -8,6 +8,7 @@
 :root {
   --indigo: #2A2FBF;
   --indigo-dk: #2226A0;
+  --ok: #1F7A4D;            /* vert des messages de réussite */
   --indigo-50: #EEEEFB;
   --indigo-100: #E4E4F8;
   --indigo-200: #C9CAF2;
@@ -69,6 +70,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 112px; } /* l'en-tête fixe ne cache jamais le focus ni une ancre (WCAG 2.4.11) */
+picture { display: contents; }  /* l'image WebP se place exactement comme l'ancienne <img> */
+body.menu-open { overflow: hidden; }  /* menu mobile ouvert : la page derrière ne défile plus */
 body {
   margin: 0;
   background: var(--lin);
@@ -229,6 +232,8 @@ main:focus { outline: none; }
   box-shadow: 0 12px 24px -8px rgba(20, 22, 63, .5);
 }
 .wa-fab svg { width: 26px; height: 26px; }
+.wa-fab { transition: opacity 250ms ease, visibility 250ms, transform 250ms ease; }
+.page-home:not(.past-hero) .wa-fab { opacity: 0; visibility: hidden; transform: translateY(12px); }
 
 /* ---------- Sections ---------- */
 .sec { padding-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(72px, 9vw, 128px); } /* espacement fluide (responsive-design) */
@@ -288,7 +293,7 @@ main:focus { outline: none; }
 .door__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 18px; border-top: 1px solid var(--line); font-weight: 600; color: var(--accent); }
 .door:hover .door__foot { color: var(--nuit); }
 .door.tint-bible, .door.tint-droit, .door.tint-entre { background: var(--white); }
-.tint-bible { background: #E6E4EE; }
+.tint-bible { background: var(--indigo-100); }
 .tint-droit { background: var(--lin-2); }
 .tint-entre { background: var(--safran-100); }
 
@@ -489,7 +494,7 @@ main:focus { outline: none; }
 .whoami__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .whoami__txt { padding: 96px var(--gutter); display: flex; flex-direction: column; gap: 28px; justify-content: center; }
 .whoami__txt p { font-size: var(--fs-body); line-height: 1.65; color: var(--on-dark); max-width: 620px; }
-.counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 28px 0; border-top: 1px solid rgba(244, 239, 230, .14); border-bottom: 1px solid rgba(244, 239, 230, .14); }
+.counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 28px 0; border-top: 1px solid rgba(246, 241, 231, .14); border-bottom: 1px solid rgba(246, 241, 231, .14); }
 .counters b { display: block; font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
 .counters span { font-size: var(--fs-small); color: var(--on-dark); }
 
@@ -509,7 +514,7 @@ main:focus { outline: none; }
 .field-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--safran-100); }
 .nl__msg { font-size: var(--fs-ui); font-weight: 500; min-height: 22px; }
 .nl__note { font-size: var(--fs-small); color: var(--muted); }
-.msg-ok { color: #1F7A4D; }
+.msg-ok { color: var(--ok); }
 .msg-err { color: var(--error); }
 #form-error { margin-top: 12px; font-size: var(--fs-small); }
 
@@ -531,7 +536,7 @@ main:focus { outline: none; }
 .ft__col h2 { font-family: var(--sans); font-size: var(--fs-label); font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--safran); margin-bottom: 2px; }
 .ft__col a { color: var(--lin); text-decoration: none; font-size: var(--fs-ui); }
 .ft__col a:hover { color: var(--safran); }
-.ft__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(244, 239, 230, .14); font-size: var(--fs-small); }
+.ft__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(246, 241, 231, .14); font-size: var(--fs-small); }
 .ft__bottom a { color: var(--on-dark); }
 
 /* ---------- Page article ---------- */
@@ -599,12 +604,12 @@ main:focus { outline: none; }
 /* ---------- Page vidéo ---------- */
 .vhero { color: var(--lin); padding: 32px 0 72px; }
 .vhero__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 48px; align-items: start; }
-.player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #000; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: var(--nuit); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vside__label { font-size: var(--fs-label); font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--safran); margin-bottom: 14px; }
 .vnext { display: flex; flex-direction: column; gap: 14px; }
 .vnext a { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; text-decoration: none; color: inherit; padding: 8px; border-radius: var(--r-md); transition: background 200ms; }
-.vnext a:hover { background: rgba(244, 239, 230, .06); }
+.vnext a:hover { background: rgba(246, 241, 231, .06); }
 .vnext .vcover { padding: 10px; border-radius: var(--r-md); }
 .vnext .vcover__t { font-size: var(--fs-ui); }
 .vnext .kick { color: var(--safran); font-size: var(--fs-label); }
@@ -636,7 +641,7 @@ main:focus { outline: none; }
 .about-hero__txt p { font-size: var(--fs-body); line-height: 1.65; color: var(--ink-2); max-width: var(--measure); }
 .about-hero__txt p strong { color: var(--nuit); font-weight: 600; }
 .verbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
-.verb { border: 1.5px solid rgba(244, 239, 230, .18); border-radius: var(--r-lg); padding: 48px 32px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.verb { border: 1.5px solid rgba(246, 241, 231, .18); border-radius: var(--r-lg); padding: 48px 32px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
 .verb__n { font-family: var(--serif); color: var(--safran); font-size: var(--fs-sub); }
 .verb__t { font-family: var(--serif); font-style: italic; font-size: var(--fs-title-lg); line-height: 1.1; color: var(--lin); }
 .verb p { color: var(--on-dark); font-size: var(--fs-ui); line-height: 1.6; }
@@ -669,7 +674,7 @@ main:focus { outline: none; }
   display: flex; flex-direction: column; align-items: center; gap: 16px;
 }
 .svc:nth-child(4n+1) { background: var(--white); }
-.svc:nth-child(4n+2) { background: var(--indigo-100); }
+.svc:nth-child(4n+2) { background: var(--lin-2); }  /* sable : la lavande de l’ancienne charte sortait de la palette « La Lampe » */
 .svc:nth-child(4n+3) { background: var(--safran-100); }
 .svc:nth-child(4n+4) { background: var(--nuit); color: var(--lin); }
 .svc:nth-child(4n+4) p { color: var(--on-dark); }
@@ -725,7 +730,7 @@ textarea.f-control { height: 160px; padding: 14px 16px; resize: vertical; line-h
 .choice input:focus-visible + label { outline: 3px solid var(--safran); outline-offset: 2px; }
 .f-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 8px; flex-wrap: wrap; }
 .f-foot p { font-size: var(--fs-small); color: var(--muted); max-width: 320px; line-height: 1.5; }
-.f-success { display: none; padding: 32px; border-radius: var(--r-lg); background: var(--indigo-50); text-align: center; }
+.f-success { display: none; padding: 32px; border-radius: var(--r-lg); background: var(--lin-2); text-align: center; }
 .f-success .h3 { margin-bottom: 8px; }
 
 /* ---------- Divers ---------- */
@@ -774,7 +779,8 @@ textarea.f-control { height: 160px; padding: 14px 16px; resize: vertical; line-h
   background: radial-gradient(closest-side, rgba(245, 183, 49, .22), rgba(245, 183, 49, 0));
   pointer-events: none;
 }
-.lampe__txt { width: 100%; padding-top: 150px; padding-bottom: 150px; display: flex; flex-direction: column; gap: 28px; }
+/* marges qui suivent la hauteur d'écran : sur un portable 1280×800, tout le héros (carte comprise) tient sans défiler */
+.lampe__txt { width: 100%; padding-top: clamp(112px, 15vh, 150px); padding-bottom: clamp(104px, 14vh, 150px); display: flex; flex-direction: column; gap: 28px; }
 .lampe__txt > * { max-width: 640px; }
 .lampe .eyebrow { color: var(--safran); }
 .lampe__title { color: var(--lin); max-width: 760px; }
