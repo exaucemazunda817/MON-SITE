@@ -28,7 +28,8 @@ Toujours répondre en français.
 - `js/videos.js`, `js/resources.js`, `js/services.js` : pages correspondantes. `contact.html?demande=…` pré-remplit le message.
 - Images : `assets/images/portrait.jpg` (accueil, auteur), `assets/images/studio.jpg` (accueil « Qui suis-je », À propos) ; logos dans `assets/brand/`. `assets/images/monsieur-mazunda.png` n'est plus utilisé.
 - Pour ajouter du contenu : modifier les JSON de `content/` (articles, videos, resources, services, portfolio).
-- **Cache** : les pages chargent `css/style.css` et `js/*.js` avec `?v=N` (v=21 au 27/11/2026). À chaque modification d'un CSS ou d'un JS, augmenter ce numéro sur les 9 pages (`sed -i '' 's/?v=21"/?v=22"/g' *.html`), sinon les visiteurs gardent l'ancienne version.
+- **Cache** : les pages chargent `css/style.css` et `js/*.js` avec `?v=N` (v=22 au 04/12/2026). À chaque modification d'un CSS ou d'un JS, augmenter ce numéro sur les 9 pages (`sed -i '' 's/?v=22"/?v=23"/g' *.html`), sinon les visiteurs gardent l'ancienne version.
+- **Échelle typographique** (audit du 04/12/2026, rapport `../audit-design-2026-12-04.md`) : n'utiliser pour le texte que les variables `--fs-label` 12, `--fs-small` 14, `--fs-ui` 16, `--fs-body` 18, `--fs-read` 19, `--fs-sub` 21, `--fs-title-xs` 24, `--fs-title-sm` 28, `--fs-title-md` 34, `--fs-title-lg` 44. Les titres fluides (`clamp`) et les chiffres décoratifs gardent leurs valeurs. Largeur de lecture : `--measure` (28em ≈ 70-75 caractères, mesuré). Une grille `.grid-3` de 2 cartes passe en 2 colonnes au-dessus de 1024 px.
 - Compteurs de téléchargements masqués (27/11/2026) : la logique `trackDownload` / localStorage reste dans `js/main.js`, sans affichage.
 
 ## Choix faits pendant la refonte (à valider avec Exaucé)
