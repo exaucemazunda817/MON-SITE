@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body>
 
@@ -64,19 +64,19 @@
       </div>
       <div class="grid-3">
         <a href="articles.html?domaine=bible" class="door tint-bible" data-reveal="" data-i="0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#14163F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11a7 7 0 0 1 14 0v10M5 21h14M9.5 21v-6a2.5 2.5 0 0 1 5 0v6"/><circle cx="12" cy="9" r="1.5" fill="#E0A21C" stroke="none"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11a7 7 0 0 1 14 0v10M5 21h14M9.5 21v-6a2.5 2.5 0 0 1 5 0v6"/><circle cx="12" cy="9" r="1.5" class="door__dot" stroke="none"/></svg>
           <span class="door__name">Bible</span>
           <span class="door__txt">Des réflexions, enseignements et analyses autour de la Bible et de la foi chrétienne, pour les vivre au quotidien.</span>
           <span class="door__foot"><span>Ouvrir la Bible</span><span data-count="bible">→</span></span>
         </a>
         <a href="articles.html?domaine=droit" class="door tint-droit" data-reveal="" data-i="1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#14163F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/><circle cx="17" cy="17" r="1.5" fill="#E0A21C" stroke="none"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/><circle cx="17" cy="17" r="1.5" class="door__dot" stroke="none"/></svg>
           <span class="door__name">Droit</span>
           <span class="door__txt">Des notions et questions juridiques rendues plus accessibles, à travers des explications et des contenus pédagogiques.</span>
           <span class="door__foot"><span>Comprendre le droit</span><span data-count="droit">→</span></span>
         </a>
         <a href="articles.html?domaine=entre" class="door tint-entre" data-reveal="" data-i="2">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#14163F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h9"/><circle cx="19" cy="20" r="1.5" fill="#E0A21C" stroke="none"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h9"/><circle cx="19" cy="20" r="1.5" class="door__dot" stroke="none"/></svg>
           <span class="door__name">Entrepreneuriat</span>
           <span class="door__txt">Créer, gérer, organiser : des réflexions et des ressources pour faire avancer vos projets et vos activités.</span>
           <span class="door__foot"><span>Lancer mon projet</span><span data-count="entre">→</span></span>
@@ -96,7 +96,7 @@
 
     <!-- Formations vidéo -->
     <section class="band-indigo stripes" id="latest-videos-section">
-      <div class="wrap sec" style="padding-top:112px;padding-bottom:112px">
+      <div class="wrap sec sec--roomy">
         <div class="sec-head">
           <div>
             <span class="eyebrow eyebrow--safran">Formations vidéo</span>
@@ -114,7 +114,7 @@
         <div class="res-split__intro">
           <span class="eyebrow">Ressources gratuites</span>
           <h2 class="h2">Les plus téléchargées</h2>
-          <p class="lead" style="font-size:17px">Des fiches pratiques ainsi que des livres gratuits pour vous aider à passer à un autre niveau.</p>
+          <p class="lead lead--sm">Des fiches pratiques ainsi que des livres gratuits pour vous aider à passer à un autre niveau.</p>
           <a href="resources.html" class="link-arrow">Toutes les ressources →</a>
         </div>
         <div class="res-list" id="popular-resources"><div class="loading"><div class="loading__spinner"></div></div></div>
@@ -124,7 +124,7 @@
     <!-- Qui suis-je -->
     <section class="band-nuit whoami">
       <div class="whoami__img" data-reveal="arch">
-        <img src="assets/images/studio.jpg" alt="Monsieur Mazunda en studio" loading="lazy" width="560" height="747">
+        <img src="assets/images/studio.jpg" srcset="assets/images/studio-600.jpg 600w, assets/images/studio-900.jpg 900w, assets/images/studio.jpg 1200w" sizes="(max-width: 760px) 90vw, (max-width: 1024px) 512px, 40vw" alt="Monsieur Mazunda en studio" loading="lazy" width="1200" height="1600">
       </div>
       <div class="whoami__txt">
         <span class="eyebrow eyebrow--safran">Qui suis-je</span>
@@ -147,7 +147,7 @@
       <div class="nl" data-reveal="">
         <img src="assets/brand/monogramme-clair.svg" alt="" class="nl__mono">
         <h2 class="h2">Restez informé</h2>
-        <p class="lead" style="font-size:18px">Recevez mes derniers articles, vidéos et ressources directement dans votre boîte mail.</p>
+        <p class="lead lead--sm">Recevez mes derniers articles, vidéos et ressources directement dans votre boîte mail.</p>
         <form id="newsletterForm">
           <label for="nl-email" class="sr-only">Adresse e-mail</label>
           <input id="nl-email" class="field-input" type="email" name="email" placeholder="Votre adresse e-mail" required>
@@ -161,7 +161,7 @@
 
   <div id="site-footer"></div>
 
-  <script src="js/main.js?v=23"></script>
+  <script src="js/main.js?v=24"></script>
   <script>
     initLayout('home');
 
@@ -177,8 +177,8 @@
         document.getElementById('latest-featured').innerHTML = createFeaturedArticle(latest);
         document.getElementById('latest-articles').innerHTML = sorted.slice(1, 4).map(createArticleCard).join('');
         const hl = document.getElementById('heroLatest');
-        hl.href = 'article.html?slug=' + encodeURIComponent(latest.slug);
-        hl.innerHTML = `<span class="kick"><span class="star" style="color:#E0A21C">${ICONS.star}</span>Nouvel article</span><span class="t">${esc(latest.title)}</span>`;
+        hl.href = articleHref(latest);
+        hl.innerHTML = `<span class="kick"><span class="star star--safran">${ICONS.star}</span>Nouvel article</span><span class="t">${esc(latest.title)}</span>`;
       } else {
         document.getElementById('latest-articles-section').remove();
       }

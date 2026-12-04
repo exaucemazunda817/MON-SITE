@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body>
 
@@ -30,10 +30,10 @@
 
   <main>
     <section class="wrap about-hero">
-      <figure class="arch-figure" style="margin:0">
+      <figure class="arch-figure">
         <div class="arch-figure__ring"></div>
         <div class="arch-figure__img" data-reveal="arch">
-          <img src="assets/images/studio.jpg" alt="Monsieur Mazunda" width="560" height="747" style="object-position:50% 40%">
+          <img src="assets/images/studio.jpg" srcset="assets/images/studio-600.jpg 600w, assets/images/studio-900.jpg 900w, assets/images/studio.jpg 1200w" sizes="(max-width: 760px) 90vw, (max-width: 1024px) 512px, 40vw" alt="Monsieur Mazunda" width="1200" height="1600">
         </div>
         <figcaption>Exaucé Mazunda, Kinshasa.</figcaption>
       </figure>
@@ -50,10 +50,10 @@
     </section>
 
     <section class="band-nuit stripes-soft">
-      <div class="wrap sec" style="text-align:center">
+      <div class="wrap sec t-center">
         <span class="eyebrow eyebrow--safran">Ma mission</span>
-        <h2 class="h2" style="margin-top:14px">Trois verbes, un seul mouvement</h2>
-        <p style="color:var(--on-dark);max-width:var(--measure);margin:18px auto 0;font-size:var(--fs-body)">Rendre la connaissance accessible, utile et orientée vers l'action, autour de la Bible, du droit et de l'entrepreneuriat.</p>
+        <h2 class="h2 mt-heading">Trois verbes, un seul mouvement</h2>
+        <p class="verbs-intro">Rendre la connaissance accessible, utile et orientée vers l'action, autour de la Bible, du droit et de l'entrepreneuriat.</p>
         <div class="verbs">
           <div class="verb" data-reveal="" data-i="0"><span class="verb__n">I</span><span class="verb__t">Partager</span><p>Une connaissance qui reste uniquement entre les mains de celui qui la possède ne peut pas contribuer pleinement au développement des autres.</p></div>
           <div class="verb" data-reveal="" data-i="1"><span class="verb__n">II</span><span class="verb__t">Former</span><p>Aider chacun à comprendre, pratiquer et devenir progressivement autonome, au-delà de la simple information.</p></div>
@@ -67,7 +67,7 @@
         <div class="path__intro">
           <span class="eyebrow">Mon parcours</span>
           <h2 class="h2">Un chemin, quatre étapes</h2>
-          <p class="lead" style="font-size:17px">Les domaines qui ont façonné ma vision et donné naissance à cet espace.</p>
+          <p class="lead lead--sm">Les domaines qui ont façonné ma vision et donné naissance à cet espace.</p>
           <div class="path__count" id="path-count">00 / 04</div>
         </div>
         <div class="steps">
@@ -121,7 +121,7 @@
 
   <div id="site-footer"></div>
 
-  <script src="js/main.js?v=23"></script>
+  <script src="js/main.js?v=24"></script>
   <script>
     initLayout('about');
 
