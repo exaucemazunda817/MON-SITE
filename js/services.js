@@ -65,7 +65,7 @@ function renderPortfolio(posts, container) {
     if (p.type === 'image') {
       return `
         <a href="${esc(p.image)}" target="_blank" rel="noopener" class="rrow" data-reveal="" data-i="${i}">
-          <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" class="rrow__thumb">
+          <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" class="rrow__thumb" width="56" height="68">
           <div class="rrow__body"><span class="kick">${formatDate(p.date, true)}</span><span class="rrow__title">${esc(p.title)}</span><span class="rrow__desc">${esc(p.description || '')}</span></div>
           <span class="link-arrow">Voir →</span>
         </a>`;
