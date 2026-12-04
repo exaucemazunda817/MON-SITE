@@ -21,10 +21,10 @@ const SITE = {
 const ICONS = {
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
-  play: '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#14163F"/></svg>',
+  play: '<svg viewBox="0 0 24 24" class="ico-play"><path d="M8 5l11 7-11 7z"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
   star: '<svg viewBox="0 0 24 24" width="12" height="12"><path d="M12 2L13.9 9.1 21 12 13.9 14.9 12 22 10.1 14.9 3 12 10.1 9.1Z" fill="currentColor"/></svg>',
-  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/><circle cx="12" cy="12" r="1.6" fill="#F5B731" stroke="none"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/><circle class="ico-dot" cx="12" cy="12" r="1.6" stroke="none"/></svg>',
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2V2.5h-2.8C11.3 2.5 10.6 4.6 10.6 6v2.5H8.5V12h2.1v9.5H14V12h2.8l.4-3.5H14z"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
@@ -141,14 +141,14 @@ function renderHeader(activePage, theme) {
         <a href="${SITE.whatsapp}" target="_blank" rel="noopener" class="btn btn--outline">Écrire sur WhatsApp</a>
       </div>
     </div>
-    <a href="${SITE.whatsapp}" target="_blank" rel="noopener" class="wa-fab" aria-label="Écrire sur WhatsApp">${ICONS.whatsapp.replace('currentColor', '#F4EFE6')}</a>
+    <a href="${SITE.whatsapp}" target="_blank" rel="noopener" class="wa-fab" aria-label="Écrire sur WhatsApp">${ICONS.whatsapp}</a>
   `;
 }
 
 // --- Pied de page ---
 function renderFooter() {
   const col = (title, items) => `
-    <div class="ft__col"><h4>${title}</h4>${items.map(([label, href, ext]) =>
+    <div class="ft__col"><h2>${title}</h2>${items.map(([label, href, ext]) =>
       `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`).join('')}</div>`;
   return `
     <footer class="ft band-nuit stripes-soft">
@@ -309,8 +309,12 @@ function mountLogo(container, theme) {
     return el;
   };
   const AP = 'cubic-bezier(.22,1,.36,1)', EAU = 'cubic-bezier(.45,.05,.35,1)', ONDE = 'cubic-bezier(.16,1,.3,1)', REB = 'cubic-bezier(.34,1.56,.64,1)';
-  const L = dark ? '#F4EFE6' : '#2A2FBF', S = dark ? '#F5B731' : '#E0A21C', star = dark ? '#FFE7AE' : '#E0A21C', corner = dark ? '#D8CFC0' : '#5A5FD8', hi = dark ? '#FFE7AE' : '#FFF3D6';
-  const arches = dark ? ['#3539CF', '#4549DC', '#6A62C9'] : ['#E4E4F8', '#C9CAF2', '#A9ABEA'];
+  // Couleurs lues dans la charte (css/style.css, :root) : une seule source à modifier
+  const rootCss = getComputedStyle(document.documentElement);
+  const c = name => rootCss.getPropertyValue('--' + name).trim();
+  const L = c(dark ? 'lin' : 'indigo'), S = c(dark ? 'safran' : 'safran-dk'), star = c(dark ? 'safran-pale' : 'safran-dk'),
+    corner = c(dark ? 'lin-4' : 'indigo-500'), hi = c(dark ? 'safran-pale' : 'safran-50');
+  const arches = dark ? [c('indigo-400'), c('indigo-450'), c('violet')] : [c('indigo-100'), c('indigo-200'), c('indigo-300')];
   const A = (n, d, delay, e) => full ? `${n} ${d}ms ${e || AP} ${delay}ms both` : 'none';
   const box = o => ({ transformBox: 'fill-box', transformOrigin: o || '50% 100%' });
   const draw = (d, delay, e) => ({ strokeDasharray: '1', strokeDashoffset: full ? '1' : '0', animation: A('mm-draw', d, delay, e || EAU) });

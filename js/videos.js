@@ -27,7 +27,7 @@ function renderVideoGallery(videos, container) {
         <h1 class="h1">${esc(v.title)}</h1>
         <p>${esc(v.description)}</p>
         <div class="meta">${v.duration ? `<span>${esc(v.duration)}</span>` : ''}<span>${formatDate(v.date)}</span><span>Sur YouTube</span></div>
-        <div class="btn-row" style="margin-top:28px">
+        <div class="btn-row btn-row--mt">
           <a href="${videoHref(v)}" class="btn btn--safran">Regarder →</a>
         </div>
       </div>
@@ -105,17 +105,17 @@ function renderSingleVideo(videos, container) {
       </div>
     </section>
 
-    <section class="wrap" style="padding:48px var(--gutter) 112px">
-      <nav class="crumbs" aria-label="Fil d'Ariane" style="padding-top:0">
+    <section class="wrap vpage">
+      <nav class="crumbs crumbs--flush" aria-label="Fil d'Ariane">
         <a href="videos.html">Formations vidéo</a><span>/</span>
         <span>${esc(video.category)}</span><span>/</span>
         <strong>${esc(video.title)}</strong>
       </nav>
-      <div style="max-width:860px">
-        <span class="tag" style="margin-top:20px">${esc(video.category)}</span>
-        <h1 class="h1" style="margin:18px 0 14px;font-size:clamp(36px,4.4vw,60px)">${esc(video.title)}</h1>
+      <div class="vpage__head">
+        <span class="tag vpage__tag">${esc(video.category)}</span>
+        <h1 class="h1 vpage__title">${esc(video.title)}</h1>
         <div class="meta"><span>${formatDate(video.date)}</span>${video.duration ? `<span>${esc(video.duration)}</span>` : ''}</div>
-        <p class="lead" style="margin:22px 0 28px">${esc(video.description)}</p>
+        <p class="lead vpage__lead">${esc(video.description)}</p>
         <div class="btn-row">
           <a class="btn btn--nuit btn--sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(video.title + ' ' + url)}">Partager sur WhatsApp</a>
           ${id ? `<a class="btn btn--soft btn--sm" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">Voir sur YouTube</a>` : ''}

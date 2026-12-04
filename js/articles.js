@@ -105,7 +105,7 @@ async function renderSingleArticle(articles, container) {
         <aside class="toc" aria-label="Sommaire">
           <span class="toc__label">Sommaire</span>
           <ol id="toc-list"></ol>
-          <span class="toc__label" style="margin-top:14px">Partager</span>
+          <span class="toc__label toc__label--gap">Partager</span>
           <div class="share">
             <a href="https://wa.me/?text=${encodeURIComponent(article.title + ' ' + url)}" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp">${ICONS.whatsapp}</a>
             <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener" aria-label="Partager sur Facebook">${ICONS.facebook}</a>
@@ -142,7 +142,7 @@ async function renderSingleArticle(articles, container) {
     </div>
 
     ${related.length ? `
-    <section class="wrap" style="padding-bottom:112px">
+    <section class="wrap pb-related">
       <div class="sec-head"><h2 class="h2">Pour continuer la lecture</h2><a href="articles.html" class="link-arrow">Tous les articles →</a></div>
       <div class="grid-3">${related.map(createArticleCard).join('')}</div>
     </section>` : ''}
@@ -227,16 +227,16 @@ async function getArticleContent(article) {
         <p>Par conséquent, en l'absence de vie dans l'esprit, l'identité disparaît. Sans un fondement spirituel pour définir l'homme et faire asseoir sa domination sur terre, il tend à se percevoir en fonction de son apparence physique. C'est pourquoi les personnes présentant une déviation de genre se tournent facilement vers d'autres comportements qui corrompent la nature humaine.</p>
         <p>Imaginez la douleur de Dieu lorsqu'il voit ses enfants se laisser guider comme une foule par des forces inférieures. Dieu souhaite secourir ses enfants de ce piège, mais il demeure limité, car il ne peut nous contraindre à choisir la vie. Ainsi, incapable de combler le vide en lui à cause de son éloignement de Dieu <em>(Apocalypse 12:9 ; Ésaïe 14:12-15)</em> et de son impossibilité de se repentir, le diable s'efforce à tout prix de contredire les commandements divins <em>(Jean 8:44)</em>.</p>
 
-        <blockquote><p>« C'est pourquoi l'homme quittera son père et sa mère, et s'attachera à sa femme, et ils deviendront une seule chair. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 2:24 (LSG)</span></p></blockquote>
+        <blockquote><p>« C'est pourquoi l'homme quittera son père et sa mère, et s'attachera à sa femme, et ils deviendront une seule chair. »<br><span>— Genèse 2:24 (LSG)</span></p></blockquote>
 
         <p>Il n'est jamais question que deux hommes ou deux femmes quittent leurs parents pour s'attacher l'un à l'autre, ni qu'une femme devenue homme s'attache à une autre femme. La finalité de ce commandement est d'unir le couple en une seule chair <em>(Marc 10:6-8 ; Éphésiens 5:31)</em>. Or, les unions entre personnes de même sexe ne réalisent pas la volonté divine, car elles ne reflètent pas l'image de l'homme telle que Dieu l'a conçue. Nous approfondirons cette notion en examinant ultérieurement ce que la Bible entend par « homme ».</p>
         <p>De même, les anges se sont détournés de leur domaine en renonçant à leur nature pour s'unir aux filles des hommes <em>(Jude 1:6 ; Genèse 6:4)</em> et pratiquer des relations contraires à l'ordre naturel. Aujourd'hui, l'influence diabolique sur le genre et l'identité sexuelle incite certains à adopter des comportements analogues — unions entre personnes du même sexe, ou rapports avec des animaux — dans le but d'abaisser l'homme à un niveau inférieur, voire à celui d'un animal.</p>
 
-        <blockquote><p>« C'est pourquoi Dieu les a livrés à des passions infâmes : car leurs femmes ont changé l'usage naturel en celui qui est contre nature ; et de même les hommes, abandonnant l'usage naturel de la femme, se sont enflammés dans leurs désirs les uns pour les autres, commettant, homme avec homme, des choses infâmes, et recevant en eux-mêmes le salaire que méritait leur égarement. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Romains 1:26-27 (LSG)</span></p></blockquote>
+        <blockquote><p>« C'est pourquoi Dieu les a livrés à des passions infâmes : car leurs femmes ont changé l'usage naturel en celui qui est contre nature ; et de même les hommes, abandonnant l'usage naturel de la femme, se sont enflammés dans leurs désirs les uns pour les autres, commettant, homme avec homme, des choses infâmes, et recevant en eux-mêmes le salaire que méritait leur égarement. »<br><span>— Romains 1:26-27 (LSG)</span></p></blockquote>
 
         <p>Examinons ce que révèle la Bible dès le commencement au sujet de l'homme :</p>
 
-        <blockquote><p>« Puis Dieu dit : Faisons l'homme à notre image, selon notre ressemblance, et qu'il domine sur les poissons de la mer, sur les oiseaux du ciel, sur le bétail, sur toute la terre, et sur tous les reptiles qui rampent sur la terre. Dieu créa l'homme à son image, il le créa à l'image de Dieu ; il créa l'homme et la femme. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 1:26-27</span></p></blockquote>
+        <blockquote><p>« Puis Dieu dit : Faisons l'homme à notre image, selon notre ressemblance, et qu'il domine sur les poissons de la mer, sur les oiseaux du ciel, sur le bétail, sur toute la terre, et sur tous les reptiles qui rampent sur la terre. Dieu créa l'homme à son image, il le créa à l'image de Dieu ; il créa l'homme et la femme. »<br><span>— Genèse 1:26-27</span></p></blockquote>
 
         <p>Elle commence par dire : « Faisons l'homme », puis poursuit : « à notre image, selon notre ressemblance, afin qu'il domine ». Ensuite, elle précise que « Dieu créa l'homme à son image », le créant homme et femme, mâle et femelle.</p>
         <p>Spirituellement, l'homme est créé en tant que mâle et femelle <em>(Genèse 1:27)</em>. Dès lors, <strong>l'identité sexuelle ne découle pas du corps — formé après — mais se définit dans l'esprit</strong>, lequel incarne déjà l'essence de l'homme.</p>
@@ -255,7 +255,7 @@ async function getArticleContent(article) {
 
         <h3>La mission de l'homme : dominer et manifester l'image de Dieu</h3>
 
-        <blockquote><p>« Puis Dieu dit : Faisons l'homme à notre image, selon notre ressemblance, et qu'il domine sur les poissons de la mer, sur les oiseaux du ciel, sur le bétail, sur toute la terre, et sur tous les reptiles qui rampent sur la terre. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 1:26</span></p></blockquote>
+        <blockquote><p>« Puis Dieu dit : Faisons l'homme à notre image, selon notre ressemblance, et qu'il domine sur les poissons de la mer, sur les oiseaux du ciel, sur le bétail, sur toute la terre, et sur tous les reptiles qui rampent sur la terre. »<br><span>— Genèse 1:26</span></p></blockquote>
 
         <p>Par une volonté commune entre Dieu, sa Parole et sa force agissante, l'homme fut créé, premièrement, selon l'image de Dieu et, deuxièmement, selon sa ressemblance. Mais pourquoi ? Afin qu'il domine. Dominer sur les hommes ou ses semblables ? Non : il fut créé pour dominer sur les poissons de la mer, les oiseaux du ciel, et plus largement sur la création et tout ce qui l'entoure.</p>
         <p>Ainsi, l'homme n'a pas été créé pour se laisser gouverner par ses instincts charnels <em>(Romains 6:16-19 ; 1 Corinthiens 7:23)</em>, mais pour refléter une facette de Dieu et accomplir une mission spécifique : exercer son autorité sur la création. Par conséquent, celui qui ne vit pas selon les paroles de Genèse 1:26 ne manifeste pas non plus l'image de Dieu. Ces bénédictions ne se manifestent que dans la vie d'une personne vivant spirituellement, car elles appartiennent à l'être spirituel créé en premier. Elles concernent autant l'homme que la femme, tous deux formés simultanément dans la pensée divine <em>(Genèse 1:27)</em>.</p>
@@ -264,7 +264,7 @@ async function getArticleContent(article) {
         <h3>La formation physique de l'homme et son lien avec la création</h3>
         <p>Contrairement à l'esprit, l'être physique émane de la poussière et provient directement de nos parents. Nous venons au monde avec un corps portant l'essentiel de leur héritage génétique et biologique. Ainsi, notre apparence est le reflet de nos parents, ce qui permet de nous identifier facilement à l'un ou à l'autre.</p>
 
-        <blockquote><p>« L'Éternel Dieu forma l'homme de la poussière de la terre, il souffla dans ses narines un souffle de vie, et l'homme devint un être vivant. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 2:7</span></p></blockquote>
+        <blockquote><p>« L'Éternel Dieu forma l'homme de la poussière de la terre, il souffla dans ses narines un souffle de vie, et l'homme devint un être vivant. »<br><span>— Genèse 2:7</span></p></blockquote>
 
         <p>Étant donné que l'homme avait pour mission de dominer et d'assujettir la création physique, Dieu lui façonna un corps à partir de la poussière de la terre. Ce corps symbolisait son lien avec le monde matériel, tout en demeurant un être spirituel. Ainsi, l'homme spirituel prit une forme physique pour accomplir la mission que Dieu lui confiait.</p>
         <p>Bien que l'homme ait été créé en premier, il n'était pas destiné à être seul. <strong>La femme existait déjà en lui</strong>, en tant que partie essentielle de son être, avant de prendre forme physiquement. Nous verrons plus tard pourquoi elle apparaît après lui.</p>
@@ -277,7 +277,7 @@ async function getArticleContent(article) {
 
         <h3>Qui sommes-nous ?</h3>
 
-        <blockquote><p>« Il souffla dans ses narines un souffle de vie, et l'homme devint un être vivant. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 2:7</span></p></blockquote>
+        <blockquote><p>« Il souffla dans ses narines un souffle de vie, et l'homme devint un être vivant. »<br><span>— Genèse 2:7</span></p></blockquote>
 
         <p>Ainsi, de la rencontre entre le corps, formé de la poussière, et l'esprit venant de Dieu, naît l'âme, notre véritable essence. <strong>Nous ne sommes pas qu'un simple corps : nous sommes une âme vivant dans un corps</strong>, avec un esprit renouvelé par notre relation avec l'Esprit de Dieu.</p>
         <p>Ce souffle divin porte en lui les plans de Dieu pour chaque être humain. Il contient les grâces, les bénédictions et le dessein que Dieu a déposé en chacun de nous. Car le corps, étant poussière, est voué à disparaître. Seule l'âme demeure et suit l'orientation que prend notre cœur.</p>
@@ -288,7 +288,7 @@ async function getArticleContent(article) {
 
         <p><strong>Cultiver</strong></p>
 
-        <blockquote><p>« Aucun arbuste des champs n'était encore sur la terre, et aucune herbe des champs ne germait encore, car l'Éternel Dieu n'avait pas fait pleuvoir sur la terre, et il n'y avait point d'homme pour cultiver le sol. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 2:5</span></p></blockquote>
+        <blockquote><p>« Aucun arbuste des champs n'était encore sur la terre, et aucune herbe des champs ne germait encore, car l'Éternel Dieu n'avait pas fait pleuvoir sur la terre, et il n'y avait point d'homme pour cultiver le sol. »<br><span>— Genèse 2:5</span></p></blockquote>
 
         <p>Ce verset montre que Dieu retarda la croissance de la végétation en retenant la pluie. Mais pourquoi ? Justement parce qu'il n'y avait pas encore d'homme pour cultiver la terre. Quel rôle devait donc jouer l'homme pour que Dieu interrompe ainsi le développement de Sa création ? Pourquoi sa présence était-elle si essentielle, voire déterminante ?</p>
         <p>Le mot <em>cultiver</em>, en hébreu <em>abad</em>, signifie à la fois servir, être soumis et cultiver. Ainsi, si la pluie ne tombait pas et que la croissance était stoppée, c'est parce qu'il n'y avait pas d'homme pour servir et soumettre la création. Celui qui avait reçu ce mandat devait apparaître pour déclencher ce processus. <strong>Le véritable problème, à ce stade, n'était donc pas l'absence de croissance, mais l'absence de celui à qui Dieu avait confié la mission de l'activer.</strong></p>
@@ -304,19 +304,19 @@ async function getArticleContent(article) {
 
         <p><strong>Garder</strong></p>
 
-        <blockquote><p>« L'Éternel Dieu prit l'homme, et le plaça dans le jardin d'Éden pour le cultiver et pour le garder. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 2:15</span></p></blockquote>
+        <blockquote><p>« L'Éternel Dieu prit l'homme, et le plaça dans le jardin d'Éden pour le cultiver et pour le garder. »<br><span>— Genèse 2:15</span></p></blockquote>
 
         <p>Ce passage met en lumière l'une des responsabilités essentielles de l'humanité : garder ce lieu sacré. Le mot hébreu employé, <em>chamar</em>, recèle une richesse sémantique, signifiant non seulement « veiller », mais également « sauver » et « s'abstenir ».</p>
         <p>Ainsi, l'homme était investi de la mission de surveiller et de préserver le jardin, en le protégeant de toute intrusion, notamment celle émanant du « champ », origine du serpent. De la même manière, nous sommes appelés à prendre soin de notre cœur, à le défendre contre tout ce qui pourrait porter atteinte à notre foi, notre amour et notre confiance en Dieu.</p>
 
-        <blockquote><p>« Garde ton cœur plus que toute autre chose, car de lui jaillissent les sources de la vie. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Proverbes 4:23</span></p></blockquote>
+        <blockquote><p>« Garde ton cœur plus que toute autre chose, car de lui jaillissent les sources de la vie. »<br><span>— Proverbes 4:23</span></p></blockquote>
 
         <p>Ici, le « cœur » ne désigne pas l'organe physique, mais l'essence de notre être, notre âme. Il convient de le préserver des passions et des désirs charnels susceptibles de nous détourner du chemin spirituel et de l'intimité avec Dieu.</p>
         <p>L'homme devait veiller à la fois sur l'extérieur, c'est-à-dire le jardin, et sur son intérieur : son cœur, son esprit, et tout ce que Dieu y avait insufflé par son souffle divin. Cette double mission, de protéger à la fois l'intérieur et l'extérieur, était d'une importance capitale.</p>
 
         <p><strong>Lorsque l'homme eut besoin d'une aide semblable</strong></p>
 
-        <blockquote><p>« Il n'est pas bon que l'homme soit seul ; je lui ferai une aide semblable à lui. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 2:18</span></p></blockquote>
+        <blockquote><p>« Il n'est pas bon que l'homme soit seul ; je lui ferai une aide semblable à lui. »<br><span>— Genèse 2:18</span></p></blockquote>
 
         <p>Ce n'est qu'après avoir confié ces tâches à l'homme que Dieu prononça cette parole. Avant même la formation de la femme, l'homme devait comprendre la portée de sa mission, s'y engager pleinement et commencer à l'exécuter. Par la suite, la femme fut introduite pour agir en tant qu'aide, permettant ainsi à l'homme de réaliser ce dessein divin. La femme fut donc formée pour être une collaboratrice essentielle dans l'accomplissement du plan divin.</p>
         <p>Pourtant, comment les unions entre personnes de même sexe pourraient-elles répondre à cette mission ? Sur les plans spirituel et physique, ces unions apparaissent improductives, car elles ne se conforment ni à l'ordre divin ni à la place assignée à chacun dans la création. Elles ne sauraient ainsi bénéficier pleinement des bénédictions divines, n'étant pas alignées sur la mission et le dessein de Dieu.</p>
@@ -330,7 +330,7 @@ async function getArticleContent(article) {
 
         <p><strong>Le rôle initial de la femme</strong></p>
 
-        <blockquote><p>« L'Éternel Dieu dit : Il n'est pas bon que l'homme soit seul ; je lui ferai une aide semblable à lui. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 2:18</span></p></blockquote>
+        <blockquote><p>« L'Éternel Dieu dit : Il n'est pas bon que l'homme soit seul ; je lui ferai une aide semblable à lui. »<br><span>— Genèse 2:18</span></p></blockquote>
 
         <p>La mission de la femme consiste ainsi à aider et à accompagner l'homme dans sa propre mission. Dieu emploie le terme « aider » dans deux circonstances principales : lorsqu'Il exprime Son action d'aider l'homme, et lorsqu'Il désigne la femme comme une aide semblable, celle qui soutient l'homme dans sa vocation.</p>
 
@@ -358,7 +358,7 @@ async function getArticleContent(article) {
         <p>Selon la vision divine, la mission de l'homme était, en premier lieu, de cultiver le jardin, de l'ordonner et de le servir, son travail étant déterminant pour faire pleuvoir sur la terre. Or, une croissance a été stoppée par l'inaction de l'homme. En second lieu, il devait garder le jardin en le protégeant de toute intrusion extérieure ou de toute force susceptible de perturber l'ordre de Dieu. De même, nous avons la responsabilité de veiller à ce qu'aucun élément ne compromette notre relation avec Lui. Malheureusement, c'est une créature issue des champs, de l'extérieur du jardin, qui poussa l'homme et la femme à désobéir à l'ordre divin.</p>
         <p>La femme, quant à elle, a pour rôle d'aider l'homme dans l'accomplissement de sa mission, de le soutenir et de lui permettre de manifester toutes les potentialités que Dieu a déposées en lui. Dotée de la capacité d'appeler à l'existence ce qui est invisible, elle révèle en l'homme des aptitudes cachées, permettant ainsi d'accomplir non seulement la mission de l'homme, mais une mission commune.</p>
 
-        <blockquote><p>« C'est pourquoi l'homme quittera son père et sa mère, et s'attachera à sa femme, et ils deviendront une seule chair. »<br><span style="font-size:var(--fs-sm); font-style:normal;">— Genèse 2:24 (LSG)</span></p></blockquote>
+        <blockquote><p>« C'est pourquoi l'homme quittera son père et sa mère, et s'attachera à sa femme, et ils deviendront une seule chair. »<br><span>— Genèse 2:24 (LSG)</span></p></blockquote>
 
         <p>Pour que cette aide soit véritable, la femme doit connaître son rêve, sa vision, car c'est en fonction de celle-ci qu'elle saura déterminer le type d'homme qu'elle doit soutenir, celui qui pourra être à ses côtés une aide semblable et sur qui elle pourra s'appuyer pour réaliser la mission de Dieu dans sa vie.</p>
         <p><strong>Puisse le Seigneur, à travers ces lignes, bénir vos vies et vous faire accéder à Sa grâce infinie dans Sa dimension d'excellence.</strong> Qu'en embrassant votre mission et en saisissant votre raison d'être sur cette terre, la nature obéisse à votre position de fils et de fille de Dieu dans la hiérarchie de la création.</p>

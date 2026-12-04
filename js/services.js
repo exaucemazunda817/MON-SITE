@@ -65,7 +65,7 @@ function renderPortfolio(posts, container) {
     if (p.type === 'image') {
       return `
         <a href="${esc(p.image)}" target="_blank" rel="noopener" class="rrow" data-reveal="" data-i="${i}">
-          <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" style="width:56px;height:68px;object-fit:cover;border-radius:6px">
+          <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" class="rrow__thumb">
           <div class="rrow__body"><span class="kick">${formatDate(p.date, true)}</span><span class="rrow__title">${esc(p.title)}</span><span class="rrow__desc">${esc(p.description || '')}</span></div>
           <span class="link-arrow">Voir →</span>
         </a>`;
@@ -79,7 +79,7 @@ function renderPortfolio(posts, container) {
         </div>`;
     }
     return `
-      <div class="rrow" data-reveal="" data-i="${i}" style="grid-template-columns:minmax(0,1fr)">
+      <div class="rrow rrow--single" data-reveal="" data-i="${i}">
         <div class="rrow__body"><span class="kick">${formatDate(p.date, true)}</span><span class="rrow__title">${esc(p.title)}</span><span class="rrow__desc">${esc(p.body || p.description || '')}</span></div>
       </div>`;
   }
