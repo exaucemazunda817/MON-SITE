@@ -35,5 +35,17 @@
       "source": "/video-:slug.html",
       "destination": "/video.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/article-les-bases-du-personal-branding.html",
+      "destination": "/articles.html",
+      "permanent": false
+    },
+    {
+      "source": "/article-intelligence-artificielle-opportunites-pour-entrepreneurs.html",
+      "destination": "/articles.html",
+      "permanent": false
+    }
   ]
 }
