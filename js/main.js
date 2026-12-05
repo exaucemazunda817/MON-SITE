@@ -164,7 +164,8 @@ function renderFooter() {
         </div>
         <div class="ft__bottom">
           <span>© ${new Date().getFullYear()} Exaucé Mazunda · Kinshasa, RDC</span>
-          <span>Enseignant · Juriste · Auteur</span>
+          <span class="ft__sign">Juriste · Formateur · Entrepreneur · Écrivain</span>
+          <a href="confidentialite.html">Confidentialité</a>
         </div>
       </div>
     </footer>
@@ -238,33 +239,6 @@ function initIntro() {
   const t = setTimeout(done, 1250);
   el.addEventListener('click', () => { clearTimeout(t); done(); });
   document.addEventListener('keydown', () => { clearTimeout(t); done(); }, { once: true });
-}
-
-// --- Compteurs animés (0 → n quand ils deviennent visibles) ---
-function countUp(el, n) {
-  if (!el) return;
-  // Accord du mot qui suit le chiffre : « 1 article », « 2 articles »
-  const mot = el.nextElementSibling;
-  if (mot) mot.dataset.pluriel = mot.dataset.pluriel || mot.textContent;
-  // Le chiffre et son mot changent ensemble, même pendant l'animation (« 0 vidéo », « 1 vidéo », « 2 vidéos »)
-  const afficher = v => {
-    el.textContent = v;
-    if (mot) mot.textContent = v > 1 ? mot.dataset.pluriel : mot.dataset.pluriel.replace(/s$/, '');
-  };
-  if (!('IntersectionObserver' in window) || motionLevel() !== 'complet' || n < 2) { afficher(n); return; }
-  afficher(0);
-  const io = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    io.disconnect();
-    const t0 = performance.now(), dur = 1400;
-    const step = now => {
-      const k = Math.min(1, (now - t0) / dur);
-      afficher(Math.round(n * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, { threshold: .6 });
-  io.observe(el);
 }
 
 // --- Lettre d'information (Formspree) ---

@@ -79,9 +79,9 @@ def page_illustree(article, image):
        line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }}
   h1 em {{ display: block; font-style: italic; font-weight: 400; color: var(--safran); }}
   .auteur {{ display: flex; flex-direction: column; gap: 6px; padding-top: 18px;
-            border-top: 1px solid rgba(244, 239, 230, .28); width: 360px; }}
+            border-top: 1px solid rgba(244, 239, 230, .28); width: 540px; }}
   .auteur strong {{ font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; font-size: 32px; letter-spacing: .01em; }}
-  .auteur span {{ font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark); }}
+  .auteur span {{ font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark); }}
   .pied {{ position: absolute; left: 64px; bottom: 48px; display: flex; align-items: center; gap: 24px; }}
   .pied img {{ height: 50px; }}
   .pied span {{ font-size: 17px; color: var(--on-dark); letter-spacing: .04em; padding-left: 24px;
@@ -93,7 +93,7 @@ def page_illustree(article, image):
   <div class="txt">
     <span class="kick">{html.escape(article.get('category', 'Article'))}</span>
     <h1>{titre_html(article['title'])}</h1>
-    <div class="auteur"><strong>{html.escape(AUTEUR)}</strong><span>Enseignant · Juriste · Auteur</span></div>
+    <div class="auteur"><strong>{html.escape(AUTEUR)}</strong><span>Juriste · Formateur · Entrepreneur · Écrivain</span></div>
   </div>
   <div class="pied">
     <img src="{brand}/logo-horizontal-fonce.svg" alt="">
@@ -166,7 +166,10 @@ def photographier(article, sortie):
                         '--force-device-scale-factor=1', '--window-size=1200,630',
                         '--allow-file-access-from-files', '--virtual-time-budget=8000',
                         f'--screenshot={png}', 'file://' + source],
-                       check=True, capture_output=True, timeout=90)
+                       capture_output=True, timeout=90)
+        # Chrome 158 écrit parfois l'image puis sort en erreur à la fermeture : seule l'image compte
+        if not os.path.exists(png):
+            sys.exit('Chrome n’a pas produit l’image de couverture.')
         im = Image.open(png).convert('RGB')
         if im.size != (1200, 630):
             im = im.crop((0, 0, 1200, 630))
