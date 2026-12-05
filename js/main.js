@@ -260,7 +260,7 @@ function initNewsletterForm() {
       const response = await fetch(SITE.formspree, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
       if (!response.ok) throw new Error('Formspree');
       form.reset();
-      if (message) { message.textContent = 'Merci ! Vous êtes inscrit, à dimanche.'; message.classList.add('msg-ok'); }
+      if (message) { message.textContent = 'Merci ! Votre inscription est enregistrée.'; message.classList.add('msg-ok'); }
     } catch (error) {
       if (message) { message.textContent = 'Une erreur est survenue, veuillez réessayer.'; message.classList.add('msg-err'); }
     } finally {

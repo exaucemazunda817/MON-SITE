@@ -22,7 +22,9 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import threading
+from urllib.parse import quote
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://monsieurmazunda.site/'
@@ -89,9 +91,16 @@ def prerendre(noms, ident='article-single', marqueur='prose'):
     rendus = {}
     try:
         for nom in noms:
-            dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--virtual-time-budget=10000', '--dump-dom',
-                                  f'http://127.0.0.1:{serveur.server_port}/{nom}'],
-                                 capture_output=True, text=True, timeout=90).stdout
+            # Chrome 158 écrit parfois la page puis reste bloqué à la fermeture : on garde ce qu'il a écrit
+            with tempfile.TemporaryFile('w+', encoding='utf-8', errors='replace') as sortie:
+                try:
+                    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--virtual-time-budget=10000', '--dump-dom',
+                                    f'http://127.0.0.1:{serveur.server_port}/{nom}'],
+                                   stdout=sortie, stderr=subprocess.DEVNULL, timeout=60)
+                except subprocess.TimeoutExpired:
+                    pass
+                sortie.seek(0)
+                dom = sortie.read()
             m = re.search(rf'<div id="{ident}">(.*?)</div>\s*</main>', dom, re.S)
             if not m or marqueur not in m.group(1):
                 print('pré-rendu impossible :', nom)
@@ -100,6 +109,9 @@ def prerendre(noms, ident='article-single', marqueur='prose'):
             # Le lecteur YouTube n'est ajouté que par le JavaScript : sinon il se chargerait deux fois
             contenu = re.sub(r'<iframe\b.*?</iframe>', '', contenu, flags=re.S)
             contenu = re.sub(r'\sclass="([^"]*)\bis-active\b', r' class="\1', contenu)
+            # Les boutons de partage ont été écrits avec l'adresse du serveur local : remettre celle du site
+            local = f'http://127.0.0.1:{serveur.server_port}/'
+            contenu = contenu.replace(quote(local, safe=''), quote(SITE, safe='')).replace(local, SITE)
             rendus[nom] = contenu
     finally:
         serveur.shutdown()
