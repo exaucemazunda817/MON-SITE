@@ -494,9 +494,6 @@ main:focus { outline: none; }
 .whoami__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .whoami__txt { padding: 96px var(--gutter); display: flex; flex-direction: column; gap: 28px; justify-content: center; }
 .whoami__txt p { font-size: var(--fs-body); line-height: 1.65; color: var(--on-dark); max-width: 620px; }
-.counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 28px 0; border-top: 1px solid rgba(246, 241, 231, .14); border-bottom: 1px solid rgba(246, 241, 231, .14); }
-.counters b { display: block; font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
-.counters span { font-size: var(--fs-small); color: var(--on-dark); }
 
 /* ---------- Newsletter / CTA arche ---------- */
 .nl {
@@ -537,7 +534,14 @@ main:focus { outline: none; }
 .ft__col a { color: var(--lin); text-decoration: none; font-size: var(--fs-ui); }
 .ft__col a:hover { color: var(--safran); }
 .ft__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(246, 241, 231, .14); font-size: var(--fs-small); }
-.ft__bottom a { color: var(--on-dark); }
+.ft__bottom { align-items: center; }
+.ft__bottom a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Page confidentialité ---------- */
+.legal { max-width: var(--measure-read); }
+.svc-hero.svc-hero--legal { padding-bottom: 24px; }
+.legal.prose > p:first-of-type::first-letter { float: none; font: inherit; color: inherit; padding: 0; }
+.nl__note a, .f-foot p a { color: inherit; font-weight: 600; }
 
 /* ---------- Page article ---------- */
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-small); color: var(--muted); padding-top: 24px; }
@@ -853,7 +857,6 @@ html.intro-on { --intro-d: 1250ms; }
 .sec-head .h2 { max-width: 720px; }
 .whoami.band-nuit { background-color: var(--nuit); }
 .whoami__img { border-radius: var(--arch); }
-.counters b { color: var(--safran); }
 .nl { box-shadow: var(--shadow-card); }
 
 /* =====================================================
@@ -948,7 +951,6 @@ html.intro-on { --intro-d: 1250ms; }
   .rrow .pdf-ico { width: 44px; height: 54px; }
   .rrow .btn { grid-column: 1 / -1; width: 100%; }
   .rrow__title { font-size: var(--fs-sub); }
-  .counters b { font-size: 40px; }
   .nl { padding: 56px 24px 44px; }
   .nl__mono { height: 72px; }
   .nl form { flex-direction: column; }

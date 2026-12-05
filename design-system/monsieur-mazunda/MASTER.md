@@ -43,7 +43,7 @@ Psaume 119:105, « Ta parole est une lampe à mes pieds ». Une lumière or dans
 [ pilule : logo ............ Articles Vidéos Ressources Services À propos  (Me contacter) ]
 +------------------------------------------+-------------------------------+
 | NUIT                                     |  PHOTO bureau (lampe), plein  |
-| Enseignant, juriste, auteur              |  bord, voile depuis la gauche |
+| Juriste, formateur, entrepreneur…        |  bord, voile depuis la gauche |
 | Partager,                                |                               |
 | former,                                  |                               |
 | inspirer. (trait de pinceau or)          |                               |

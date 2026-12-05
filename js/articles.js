@@ -133,7 +133,7 @@ async function renderSingleArticle(articles, container) {
             <div>
               <span class="kick">L'auteur</span>
               <h2 class="h3">Monsieur Mazunda</h2>
-              <p>Enseignant, juriste et auteur. Il partage ses réflexions et ses connaissances pour rendre la Bible, le droit et l'entrepreneuriat accessibles.</p>
+              <p>Juriste, formateur, entrepreneur et écrivain. Il partage ses réflexions et ses connaissances pour rendre la Bible, le droit et l'entrepreneuriat accessibles.</p>
               <a href="about.html" class="link-arrow">Découvrir son parcours →</a>
             </div>
           </div>

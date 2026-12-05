@@ -184,7 +184,8 @@ def main():
 
     fixes = [('', 'weekly', '1.0'), ('about.html', 'monthly', '0.8'), ('articles.html', 'weekly', '0.9'),
              ('videos.html', 'weekly', '0.9'), ('resources.html', 'weekly', '0.9'),
-             ('services.html', 'monthly', '0.8'), ('contact.html', 'monthly', '0.7')]
+             ('services.html', 'monthly', '0.8'), ('contact.html', 'monthly', '0.7'),
+             ('confidentialite.html', 'yearly', '0.3')]
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for chemin, freq, prio in fixes:

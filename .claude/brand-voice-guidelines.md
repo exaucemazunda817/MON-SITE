@@ -4,7 +4,7 @@ Sources : règles écrites par Mazunda dans `~/.claude/CONTEXT.md` (16/08/2026) 
 Rassemblées le 04/12/2026. À corriger par Mazunda s'il veut changer une règle.
 
 ## Identité
-- Nom public : Monsieur Mazunda / Exaucé Mazunda. Signature : « Enseignant · Juriste · Auteur ».
+- Nom public : Monsieur Mazunda / Exaucé Mazunda. Signature : « Juriste · Formateur · Entrepreneur · Écrivain ».
 - Devise : « Partager, former, inspirer. »
 - Trois domaines : la Bible, le droit (surtout congolais, OHADA), l'entrepreneuriat. Depuis Kinshasa.
 
